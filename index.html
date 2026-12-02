@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
-<title>Vocabulary V5.3 — bố cục học ổn định</title>
+<title>Vocabulary — giao diện tối ưu</title>
 <style>
     /* ============================================================
        THEME — mặc định DARK, chỉ đen / trắng / xám
@@ -1034,7 +1034,345 @@
       .v3-settings-section { padding: 10px; }
     }
 
-  </style></head>
+  
+
+    /* ============================================================
+       V5.4 — VISUAL REFINEMENT
+       - Suggest stays centered; tapping it replaces the button in-place.
+       - Prompt and answer remain close together.
+       - Answer actions and navigation controls use fixed tracks.
+       - Compact height keeps Finish visible on phones.
+    ============================================================ */
+    #learn-area {
+      display: flex !important;
+      flex-direction: column;
+      align-items: stretch;
+      width: min(900px, 100%);
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none;
+      margin: 8px auto 0;
+      padding: 0 8px 8px;
+      gap: 7px;
+    }
+
+    #wordCountBadge {
+      flex: 0 0 40px;
+      height: 40px;
+      min-height: 40px;
+      align-self: center;
+      visibility: visible;
+    }
+
+    .study-meta-area {
+      flex: 0 0 46px;
+      height: 46px;
+      min-height: 46px;
+      grid-row: auto;
+    }
+
+    #word {
+      flex: 0 0 194px;
+      height: 194px;
+      min-height: 194px;
+      grid-row: auto;
+      justify-content: flex-start;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    #suggest-slot {
+      flex: 0 0 62px;
+      height: 62px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #suggest-btn.suggest-trigger {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: auto;
+      min-width: 0;
+      min-height: 42px;
+      margin: 0 auto;
+      padding: 7px 20px;
+      white-space: nowrap;
+      font-size: 16px;
+      line-height: 1.2;
+      opacity: 1;
+    }
+    .suggest-icon { display: inline-block; line-height: 1; }
+
+    #suggest-box.suggest-example,
+    .suggest-example {
+      display: block;
+      width: min(760px, 100%);
+      max-width: 100%;
+      max-height: 3.95em;
+      margin: 0 auto;
+      padding: 2px 12px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      font-size: 14px;
+      line-height: 1.32;
+      font-style: italic;
+      text-align: center;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      scrollbar-width: thin;
+    }
+    .auto-example {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+    }
+    .auto-example-label {
+      margin: 0;
+      font-size: 9px;
+      line-height: 1.1;
+      letter-spacing: .06em;
+      font-weight: 800;
+      opacity: .72;
+    }
+    .suggest-example-text { display: block; }
+
+    #word-row {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(8px, 1.8vw, 18px);
+      padding: 0 2px 3px;
+      overflow: hidden;
+    }
+    #word-row .word-main {
+      flex: 0 1 auto;
+      width: max-content;
+      max-width: calc(100% - 104px);
+      min-width: 0;
+      max-height: 100%;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    #word-row #sentence {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      max-height: 2.8em;
+      font-size: clamp(27px, 5.2vw, 52px);
+      line-height: 1.1;
+      text-align: center;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      overflow-y: auto;
+    }
+    #word-row > button {
+      flex: 0 0 clamp(82px, 10vw, 106px);
+      width: clamp(82px, 10vw, 106px);
+      min-width: 82px;
+      max-width: 106px;
+      min-height: 46px;
+      padding: 8px 7px;
+      font-size: clamp(15px, 2vw, 19px);
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+
+    #answer {
+      flex: 0 0 138px;
+      height: 138px;
+      min-height: 138px;
+      grid-row: auto;
+      width: 100%;
+      margin: 0;
+      padding: 0 2px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) 50px;
+      row-gap: 6px;
+      align-items: stretch;
+      justify-items: stretch;
+      overflow: hidden;
+    }
+    #answer .answer-content {
+      grid-row: 1;
+      min-width: 0;
+      min-height: 0;
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 3px;
+      overflow: auto;
+      text-align: center;
+      scrollbar-width: thin;
+    }
+    #answer .answer-content > * { max-width: 100%; }
+    #answer .answer-actions {
+      grid-row: 2;
+      width: 100%;
+      min-width: 0;
+      min-height: 50px;
+      height: 50px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    #answer .answer-actions button {
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      height: 50px;
+      min-height: 50px;
+      margin: 0;
+      padding: 6px 10px;
+      font-size: clamp(16px, 2.3vw, 21px);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    #answer .answer-meaning {
+      width: 100%;
+      max-height: 100%;
+      margin: 0;
+      padding: 0 6px;
+      overflow: auto;
+      font-size: clamp(19px, 2.8vw, 25px);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    #answer .answer-type { font-size: clamp(18px, 2.7vw, 22px); }
+
+    #study-controls {
+      flex: 0 0 100px;
+      height: 100px;
+      min-height: 100px;
+      grid-row: auto;
+      margin: 0;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+    }
+    #study-controls .btn-row {
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      display: grid;
+      gap: 9px;
+      margin: 0;
+    }
+    #study-controls .nav-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #study-controls .finish-row { grid-template-columns: minmax(0, 1fr); }
+    #study-controls button {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: clamp(16px, 2.2vw, 21px);
+    }
+
+    .data-create-row {
+      width: min(600px, 100%);
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: center;
+    }
+    .data-create-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-width: 0;
+      height: 46px;
+      min-height: 46px;
+      padding: 8px 14px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .app-wrap { padding-left: 10px; padding-right: 10px; padding-bottom: 8px; }
+      #learn-area {
+        width: 100%;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none;
+        padding: 0 2px 4px;
+        gap: 6px;
+      }
+      #wordCountBadge { flex-basis: 36px; height: 36px; min-height: 36px; padding: 4px 14px; }
+      .study-meta-area { flex-basis: 42px; height: 42px; min-height: 42px; }
+      #word { flex-basis: 176px; height: 176px; min-height: 176px; }
+      #suggest-slot { flex-basis: 58px; height: 58px; min-height: 58px; }
+      #suggest-btn.suggest-trigger { min-height: 42px; padding: 7px 17px; font-size: 15px; }
+      #suggest-box.suggest-example, .suggest-example { font-size: 13px; line-height: 1.3; max-height: 3.9em; }
+      #word-row { gap: 8px; min-height: 112px; }
+      #word-row .word-main { max-width: calc(100% - 92px); }
+      #word-row #sentence { font-size: clamp(24px, 7vw, 39px); }
+      #word-row > button { flex-basis: 82px; width: 82px; min-width: 82px; min-height: 44px; font-size: 15px; }
+      #answer { flex-basis: 126px; height: 126px; min-height: 126px; grid-template-rows: minmax(0, 1fr) 46px; row-gap: 5px; }
+      #answer .answer-actions { min-height: 46px; height: 46px; gap: 8px; }
+      #answer .answer-actions button { height: 46px; min-height: 46px; padding: 5px 7px; font-size: 16px; }
+      #answer .answer-meaning { font-size: clamp(18px, 4.8vw, 23px); }
+      #study-controls { flex-basis: 96px; height: 96px; min-height: 96px; gap: 7px; }
+      #study-controls .btn-row { gap: 8px; }
+      #study-controls button { min-height: 44px; padding: 6px 8px; font-size: 17px; }
+      .data-create-row { padding: 0 10px; }
+      .data-create-btn { height: 44px; min-height: 44px; font-size: 18px; }
+    }
+
+    @media (max-height: 650px) {
+      #learn-area {
+        gap: 4px;
+        padding-bottom: 2px;
+      }
+      #wordCountBadge { flex-basis: 32px; height: 32px; min-height: 32px; font-size: 14px; }
+      .study-meta-area { flex-basis: 36px; height: 36px; min-height: 36px; }
+      #word { flex-basis: 128px; height: 128px; min-height: 128px; gap: 3px; }
+      #suggest-slot { flex-basis: 46px; height: 46px; min-height: 46px; }
+      #suggest-btn.suggest-trigger { min-height: 36px; padding: 5px 13px; font-size: 14px; }
+      #suggest-box.suggest-example, .suggest-example { font-size: 12px; line-height: 1.25; }
+      #word-row { min-height: 78px; }
+      #word-row #sentence { font-size: clamp(22px, 6vw, 34px); }
+      #word-row > button { min-height: 40px; height: 40px; font-size: 14px; }
+      #answer { flex-basis: 92px; height: 92px; min-height: 92px; grid-template-rows: minmax(0, 1fr) 38px; row-gap: 4px; }
+      #answer .answer-actions { min-height: 38px; height: 38px; gap: 6px; }
+      #answer .answer-actions button { height: 38px; min-height: 38px; font-size: 14px; padding: 4px 6px; }
+      #answer .answer-meaning { font-size: 17px; line-height: 1.2; }
+      #study-controls { flex-basis: 84px; height: 84px; min-height: 84px; gap: 4px; }
+      #study-controls .btn-row { gap: 6px; }
+      #study-controls button { min-height: 40px; padding: 4px 7px; font-size: 15px; }
+      .data-create-btn { height: 40px; min-height: 40px; font-size: 16px; }
+    }
+
+    @media (min-width: 900px) {
+      #learn-area { width: min(900px, 100%); padding-left: 22px; padding-right: 22px; }
+      #word { flex-basis: 208px; height: 208px; min-height: 208px; }
+      #answer { flex-basis: 146px; height: 146px; min-height: 146px; }
+      #study-controls { flex-basis: 100px; height: 100px; min-height: 100px; }
+    }
+
+</style></head>
 <body class="dark">
   <button id="menuBtn" type="button" onclick="toggleMenu()" aria-label="Mở menu" title="Menu">☰</button>
   <button id="settingBtn" type="button" onclick="openSettings()" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
@@ -2138,7 +2476,10 @@ function getCurrentStudyMeta() {
   return w?.id ? (studyMetaById.get(w.id) || null) : null;
 }
 
-function renderWordPrompt(w, includePhonetic = false) {
+function renderWordPrompt(w, includePhonetic = false, preserveSuggestion = false) {
+  const previousSuggestion = preserveSuggestion
+    ? document.getElementById("suggest-slot")?.innerHTML || ""
+    : "";
   const meta = getCurrentStudyMeta();
   const color = w.status === 1 ? "green" : w.status === 0 ? "red" : "var(--fg)";
   const showAutoExample = !!(cfg.autoShowSameFormExample && meta?.autoSameForm);
@@ -2154,13 +2495,13 @@ function renderWordPrompt(w, includePhonetic = false) {
     : "";
   const phonetic = includePhonetic ? String(w.phonetic || "").trim() : "";
   const autoExample = showAutoExample
-    ? `<div class="auto-example"><div class="auto-example-label">GỢI Ý TỰ ĐỘNG</div>${w.example ? escapeHtml(w.example) : `<span style="opacity:.55">(Chưa có ví dụ cho nghĩa này)</span>`}</div>`
-    : `<button id="suggest-btn" type="button" onclick="showSuggest()">💡 Suggest</button><div id="suggest-box"></div>`;
+    ? `<div class="suggest-example auto-example"><span class="auto-example-label">GỢI Ý TỰ ĐỘNG</span><span class="suggest-example-text">${w.example ? escapeHtml(w.example) : "(Chưa có ví dụ cho nghĩa này)"}</span></div>`
+    : `<button id="suggest-btn" class="suggest-trigger" type="button" onclick="showSuggest()"><span class="suggest-icon" aria-hidden="true">💡</span><span>Suggest</span></button>`;
 
   setEl("studyGroupMeta", groupHint);
   setEl("studyStatusMeta", `${neutralHint}${balanceHint}`);
   setEl("word", `
-    <div id="suggest-slot">${autoExample}</div>
+    <div id="suggest-slot">${preserveSuggestion && previousSuggestion ? previousSuggestion : autoExample}</div>
     <div id="word-row">
       <div class="word-main">
         <div id="sentence" style="color:${color}">${escapeHtml(w.word)}</div>
@@ -2171,6 +2512,13 @@ function renderWordPrompt(w, includePhonetic = false) {
   `);
 }
 
+function renderAnswerPanel(contentHTML = "", actionsHTML = "") {
+  setEl("answer", `
+    <div class="answer-content">${contentHTML}</div>
+    <div class="answer-actions">${actionsHTML}</div>
+  `);
+}
+
 function showWord() {
   revealStep = 0;
   const w = words[count];
@@ -2178,32 +2526,30 @@ function showWord() {
 
   if (w.status === -1) {
     w.Nx_points = 0;
-    setEl("answer", `<button onclick="markNx()">x N_point</button>`);
+    renderAnswerPanel(`<button onclick="markNx()">x N_point</button>`);
   } else {
     showFullCard();
   }
 }
 
-/* ---- Suggest: hiện example dưới từ ---- */
+/* ---- Suggest: thay nút bằng ví dụ ngay tại vị trí giữa ---- */
 function showSuggest() {
   const w = words[count];
-  const box = document.getElementById("suggest-box");
-  if (!box) return;
-  box.innerHTML = w.example
-    ? escapeHtml(w.example)
-    : `<span style="opacity:0.45">(Không có ví dụ)</span>`;
+  const slot = document.getElementById("suggest-slot");
+  if (!slot) return;
+  slot.innerHTML = `<div id="suggest-box" class="suggest-example" role="note">${w.example ? escapeHtml(w.example) : "(Không có ví dụ)"}</div>`;
 }
 
 function revealAnswer() {
   const w = words[count];
   const box = document.getElementById("answer");
   if (revealStep === 0) {
-    renderWordPrompt(w, true);
+    renderWordPrompt(w, true, true);
     revealStep = 1;
     return;
   }
   if (revealStep === 1) {
-    box.innerHTML = `<div class="answer-step answer-type">(${escapeHtml(w.type)})</div>`;
+    renderAnswerPanel(`<div class="answer-step answer-type">(${escapeHtml(w.type)})</div>`);
     revealStep = 2;
     return;
   }
@@ -2213,18 +2559,17 @@ function revealAnswer() {
 
 function showFullCard() {
   const w = words[count];
-  setEl("answer", `
-    <div style="font-size:24px; margin-bottom:12px">
-      <b>${escapeHtml(w.word)}</b> (${escapeHtml(w.type)}): ${escapeHtml(w.mean)}
-    </div>
-    <div class="btn-row">
-      <button onclick="mark(0)">❌ Forget</button>
-      <button onclick="mark(1)">✅ Ok</button>
-    </div>
-  `);
+  renderAnswerPanel(
+    `<div class="answer-meaning"><b>${escapeHtml(w.word)}</b> (${escapeHtml(w.type)}): ${escapeHtml(w.mean)}</div>`,
+    `<button type="button" class="forget-action" onclick="mark(0)">❌ Forget</button>
+     <button type="button" class="ok-action" onclick="mark(1)">✅ Ok</button>`
+  );
 }
 
-function markNx() { words[count].Nx_points = 1; setEl("answer", ""); }
+function markNx() {
+  words[count].Nx_points = 1;
+  renderAnswerPanel("");
+}
 
 function mark(status) {
   words[count].status = status;
@@ -3135,8 +3480,8 @@ function debugShowAll() {
     _filterMean  = "";
 
     setEl("debug-output", `
-      <div class="btn-row" style="max-width:600px;margin:0 auto 10px">
-        <button onclick="showCreateForm()">+ Tạo mới</button>
+      <div class="data-create-row">
+        <button class="data-create-btn" type="button" onclick="showCreateForm()">+ Tạo mới</button>
       </div>
       <div class="search-row">
         <input id="searchWord" placeholder="Tìm word" oninput="filterTable()">
