@@ -1,460 +1,1426 @@
 <!DOCTYPE html>
-
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vocabulary</title>
-  <style>
-    /* ---- Theme variables ---- */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<title>Vocabulary V5.3 — bố cục học ổn định</title>
+<style>
+    /* ============================================================
+       THEME — mặc định DARK, chỉ đen / trắng / xám
+    ============================================================ */
     :root {
-      --bg:        #ffffff;
-      --fg:        #111111;
-      --border:    #333333;
-      --muted:     #f3f3f3;
-      --input-b:   #cccccc;
-      --badge-bg:  #111;
-      --badge-fg:  #fff;
-      --suggest:   #666666;
-    }
-    body.dark {
-      --bg:        #1a1a1a;
-      --fg:        #eeeeee;
-      --border:    #888888;
-      --muted:     #2a2a2a;
-      --input-b:   #555555;
-      --badge-bg:  #eeeeee;
-      --badge-fg:  #111111;
-      --suggest:   #aaaaaa;
+      --bg: #ffffff;
+      --fg: #111111;
+      --panel: #f4f4f4;
+      --panel-2: #ffffff;
+      --border: #202020;
+      --input-bg: #ffffff;
+      --input-border: #a8a8a8;
+      --muted: #555555;
+      --soft: #e9e9e9;
+      --focus: #000000;
+      --success: #111111;
+      --danger: #111111;
+      --overlay: rgba(0, 0, 0, 0.52);
+      --shadow: 0 10px 30px rgba(0,0,0,.12);
     }
 
-    /* ---- Base ---- */
+    body.dark {
+      --bg: #0f0f0f;
+      --fg: #f5f5f5;
+      --panel: #171717;
+      --panel-2: #1d1d1d;
+      --border: #eeeeee;
+      --input-bg: #111111;
+      --input-border: #676767;
+      --muted: #b6b6b6;
+      --soft: #262626;
+      --focus: #ffffff;
+      --success: #ffffff;
+      --danger: #ffffff;
+      --overlay: rgba(0, 0, 0, 0.76);
+      --shadow: 0 14px 35px rgba(0,0,0,.38);
+    }
+
+    /* ============================================================
+       BASE
+    ============================================================ */
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { min-height: 100%; }
+
     body {
-      font-family: sans-serif;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 20px;
+      line-height: 1.4;
       background: var(--bg);
       color: var(--fg);
-      transition: background 0.2s, color 0.2s;
+      transition: background .18s ease, color .18s ease;
     }
 
-    /* Centered wrapper — học từ + import */
+    button, input { font: inherit; }
+
+    button {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 18px;
+      min-width: 88px;
+      background: var(--panel-2);
+      color: var(--fg);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .08s ease, background .15s ease, color .15s ease;
+    }
+
+    button:hover { background: var(--soft); }
+    button:active { transform: translateY(1px); opacity: .78; }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    hr {
+      margin: 18px 0;
+      border: 0;
+      border-top: 1px solid var(--border);
+      opacity: .65;
+    }
+
+    /* ============================================================
+       FIXED CONTROLS
+    ============================================================ */
+    #themeBtn,
+    #settingBtn,
+    #menuBtn {
+      position: fixed;
+      top: 12px;
+      z-index: 2000;
+      min-width: unset;
+      width: 48px;
+      height: 48px;
+      padding: 6px;
+      border-radius: 50%;
+      background: var(--panel-2);
+      box-shadow: var(--shadow);
+      font-size: 22px;
+    }
+
+    #menuBtn { left: 12px; }
+    #settingBtn { left: 68px; }
+    #themeBtn { right: 12px; }
+
+    /* ============================================================
+       APP HEADER
+    ============================================================ */
     .app-wrap {
-      max-width: 600px;
+      width: min(600px, 100%);
       margin: 0 auto;
-      padding: 0 14px 14px;   /* không có top padding — title đảm nhiệm */
+      padding: 0 14px 28px;
     }
 
-    /* ---- Tiêu đề Vocabulary ---- */
     .vocab-title {
       text-align: center;
-      font-size: 24px;
-      font-weight: bold;
-      /* padding ngang 80px để không bị 2 nút fixed che */
-      padding: 14px 80px 12px;
+      font-size: 25px;
+      font-weight: 800;
+      padding: 16px 124px 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
-    hr  { margin: 16px 0; border: 1px solid var(--border); }
 
-    /* ---- Buttons ---- */
-    button {
-      padding: 14px 18px;
-      font-size: 20px;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
+    #import-result {
+      min-height: 24px;
+      margin-top: 8px;
       color: var(--fg);
-      cursor: pointer;
-      min-width: 80px;
-      transition: background 0.15s;
-      touch-action: manipulation;
+      font-size: 16px;
+      font-weight: 700;
     }
-    button:active { opacity: 0.7; }
 
-    /* ---- Word + Answer-btn ngang hàng ---- */
-    #word-row {
+    /* ============================================================
+       DAILY ACHIEVEMENT — moved out of the study screen
+    ============================================================ */
+    #achievementOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2850;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: var(--overlay);
+    }
+    #achievementOverlay.open { display: flex; }
+    #achievement-card {
+      width: min(520px, 100%);
+      margin: 0;
+      padding: 14px 15px;
+      border: 1px solid var(--input-border);
+      border-radius: 14px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .achievement-head {
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    #word-row #sentence {
-      flex: 1;
-      font-size: 36px;
-      font-weight: bold;
+    .achievement-title { font-weight: 800; font-size: 18px; }
+    .achievement-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+    .achievement-date { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .achievement-close {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      padding: 2px;
+      border-radius: 50%;
+      font-size: 16px;
+    }
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .stat-box { min-width: 0; padding: 2px 8px; text-align: center; background: transparent; }
+    .stat-box + .stat-box { border-left: 1px solid var(--input-border); }
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.25;
+      margin-bottom: 3px;
+      overflow-wrap: anywhere;
+    }
+    .stat-value {
+      display: block;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 800;
+      overflow-wrap: anywhere;
     }
 
-    /* Suggest button — nhỏ hơn, căn giữa */
+    /* ============================================================
+       STUDY LAYOUT — fixed tracks prevent vertical jumping
+       Order: count → group/status → suggestion → word + Answer
+              → answer panel → Back/Next/Finish controls.
+    ============================================================ */
+    .app-wrap {
+      width: min(960px, 100%);
+      margin: 0 auto;
+      padding: 0 16px 16px;
+    }
+    .vocab-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      padding: 16px 132px 13px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.25;
+    }
+    #import-result {
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      color: var(--fg);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    #import-result:not(:empty) { padding: 5px 2px; }
+
+    #learn-area {
+      --study-gap: 10px;
+      --study-gap: clamp(8px, 1.35vh, 13px);
+      --study-gap: clamp(8px, 1.35svh, 13px);
+      width: min(900px, 100%);
+      height: max(570px, calc(100vh - 88px));
+      height: max(570px, calc(100svh - 88px));
+      min-height: max(570px, calc(100vh - 88px));
+      min-height: max(570px, calc(100svh - 88px));
+      margin: 8px auto 0;
+      padding: 0 8px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 42px 54px minmax(190px, 1fr) clamp(116px, 17svh, 158px) 108px;
+      gap: var(--study-gap);
+      align-items: stretch;
+    }
+
+    #wordCountBadge,
+    .word-count-badge {
+      grid-row: 1;
+      align-self: center;
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      min-height: 38px;
+      padding: 5px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--fg);
+      font-size: clamp(14px, 2vw, 17px);
+      line-height: 1.2;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    #wordCountBadge.hidden { display: inline-flex; visibility: hidden; }
+
+    .study-meta-area {
+      grid-row: 2;
+      min-width: 0;
+      min-height: 54px;
+      display: grid;
+      grid-template-rows: minmax(26px, auto) minmax(20px, auto);
+      align-content: center;
+      justify-items: center;
+      gap: 3px;
+      overflow: hidden;
+    }
+    .study-group-meta,
+    .study-status-meta {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      overflow: hidden;
+    }
+    .study-group-hint {
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0;
+      padding: 4px 11px;
+      border: 1px solid var(--input-border);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--panel);
+      font-size: 12px;
+      line-height: 1.25;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .study-meta-placeholder { display: block; min-height: 22px; }
+    .neutral-review-note,
+    .balance-review-note {
+      display: inline-block;
+      max-width: 100%;
+      margin: 0;
+      padding: 2px 8px;
+      border: 1px dashed var(--input-border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .balance-review-note { border-style: solid; background: var(--soft); }
+
+    #word {
+      grid-row: 3;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+    #suggest-slot {
+      flex: 0 0 clamp(42px, 8vh, 78px);
+      flex: 0 0 clamp(42px, 8svh, 78px);
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
     #suggest-btn {
       display: block;
-      margin: 0 auto 8px;
-      padding: 8px 20px;
-      font-size: 16px;
+      margin: 0;
+      padding: 7px 17px;
       min-width: unset;
-      opacity: 0.75;
+      min-height: 38px;
+      font-size: 15px;
+      opacity: .9;
+    }
+    #suggest-box {
+      width: min(720px, 100%);
+      max-height: 100%;
+      overflow: auto;
+      color: var(--muted);
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.4;
+      text-align: center;
+      overflow-wrap: anywhere;
+      padding: 5px 10px;
+    }
+    .auto-example {
+      width: min(720px, 100%);
+      max-height: 100%;
+      margin: 0 auto;
+      padding: 7px 11px;
+      border-left: 3px solid var(--input-border);
+      border-radius: 7px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: left;
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+    .auto-example-label {
+      margin-bottom: 2px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      opacity: .8;
     }
 
-    /* Suggest box — tối đa 2 dòng, scroll nếu dài hơn */
-    #suggest-box {
-      font-size: 18px;
-      font-style: italic;
-      color: var(--suggest);
-      margin-top: 8px;
-      line-height: 1.5;
-      max-height: 3.2em;
+    #word-row {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2vw, 22px);
+      padding: 0 2px;
+    }
+    #word-row .word-main {
+      flex: 0 1 auto;
+      width: max-content;
+      max-width: calc(100% - 108px);
+      min-width: 0;
+      justify-self: auto;
+    }
+    .word-main {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+    }
+    #word-row #sentence {
+      width: 100%;
+      max-height: 3.36em;
+      font-size: clamp(28px, 5.4vw, 54px);
+      line-height: 1.12;
+      font-weight: 800;
+      text-align: center;
+      overflow-wrap: anywhere;
+      word-break: normal;
       overflow-y: auto;
     }
-
-    /* ---- Answer area — min-height vừa đủ, không thừa ---- */
-    #answer {
-      font-size: 24px;
-      min-height: 120px;
+    .phonetic {
+      max-width: 100%;
+      max-height: 2.5em;
+      margin-top: 5px;
+      font-size: clamp(15px, 2.7vw, 21px);
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      overflow-y: auto;
       text-align: center;
     }
+    #word-row > button {
+      flex: 0 0 clamp(84px, 10vw, 108px);
+      width: clamp(84px, 10vw, 108px);
+      max-width: 108px;
+      min-width: 84px;
+      min-height: 48px;
+      padding: 9px 7px;
+      font-size: clamp(15px, 2vw, 20px);
+      line-height: 1.15;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
 
-    .btn-row {
+    #answer {
+      grid-row: 4;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      padding: 6px 8px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      text-align: center;
+      font-size: clamp(17px, 2.5vw, 23px);
+    }
+    #answer > div { max-width: 100%; }
+    #answer .btn-row { width: min(430px, 100%); margin: 8px auto 0; justify-content: center; }
+    #answer .btn-row button { min-width: 0; min-height: 42px; }
+    #answer .answer-step { animation: answerIn .12s ease-out; }
+    @keyframes answerIn {
+      from { opacity: 0; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .answer-type { font-size: clamp(18px, 2.8vw, 23px); font-weight: 700; }
+    .answer-meaning { max-height: 3.2em; margin-top: 5px; font-size: clamp(19px, 3vw, 25px); font-weight: 700; overflow-wrap: anywhere; overflow: auto; }
+
+    #study-controls {
+      grid-row: 5;
+      min-width: 0;
+      display: grid;
+      grid-template-rows: minmax(46px, 1fr) minmax(46px, 1fr);
+      gap: 9px;
+      align-content: stretch;
+    }
+    #study-controls .btn-row {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
       gap: 10px;
-      margin-bottom: 10px;
+      margin: 0;
     }
-    .btn-row button { flex: 1; min-width: 120px; }
-
-    /* ---- Theme toggle ---- */
-    #themeBtn {
-      position: fixed;
-      top: 12px;
-      right: 12px;
+    #study-controls .nav-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #study-controls .finish-row { grid-template-columns: minmax(0, 1fr); }
+    #study-controls button {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      height: 100%;
       padding: 8px 14px;
-      font-size: 22px;
-      border-radius: 50px;
+      font-size: clamp(16px, 2.3vw, 22px);
+    }
+    #btnFinish, #btnStart { width: 100%; }
+
+    /* ============================================================
+       MENU PANEL
+    ============================================================ */
+    #menuOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2900;
+      align-items: flex-end;
+      justify-content: center;
+      background: var(--overlay);
+    }
+
+    #menuOverlay.open { display: flex; }
+
+    #menuPanel {
+      width: min(600px, 100%);
+      padding: 16px 18px 24px;
       border: 2px solid var(--border);
+      border-bottom: 0;
+      border-radius: 16px 16px 0 0;
       background: var(--bg);
       color: var(--fg);
-      cursor: pointer;
-      z-index: 999;
-      min-width: unset;
+      box-shadow: var(--shadow);
     }
 
-    /* ---- Settings button ---- */
-    #settingBtn {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      padding: 8px 14px;
-      font-size: 22px;
-      border-radius: 50px;
-      border: 2px solid var(--border);
-      background: var(--bg);
-      color: var(--fg);
-      cursor: pointer;
-      z-index: 999;
-      min-width: unset;
-      touch-action: manipulation;
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    /* ---- Settings panel overlay ---- */
+    .menu-head h4 { font-size: 22px; }
+
+    #menuCloseBtn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      padding: 4px;
+      border-radius: 50%;
+    }
+
+    .menu-file {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .menu-file > button { flex: 0 0 auto; }
+
+    .selected-file {
+      min-width: 0;
+      color: var(--muted);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .menu-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .menu-actions button {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .menu-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* ============================================================
+       SETTINGS PANEL
+    ============================================================ */
     #settingsOverlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 1000;
+      z-index: 3000;
       align-items: flex-end;
       justify-content: center;
+      background: var(--overlay);
     }
+
     #settingsOverlay.open { display: flex; }
 
     #settingsPanel {
+      width: min(600px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 18px 28px;
+      border: 2px solid var(--border);
+      border-bottom: 0;
+      border-radius: 16px 16px 0 0;
       background: var(--bg);
       color: var(--fg);
-      width: 100%;
-      max-width: 600px;
-      border-radius: 16px 16px 0 0;
-      padding: 20px 18px 30px;
-      border-top: 2px solid var(--border);
+      box-shadow: var(--shadow);
     }
-    #settingsPanel h4 { font-size: 22px; margin-bottom: 18px; }
+
+    #settingsPanel h4 {
+      margin-bottom: 18px;
+      font-size: 22px;
+    }
+
+    .settings-note {
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
 
     .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
       gap: 12px;
+      margin-bottom: 14px;
     }
-    .setting-row label { font-size: 19px; flex: 1; }
+
+    .setting-row label {
+      flex: 1;
+      font-size: 17px;
+    }
+
     .setting-row input[type="number"] {
-      width: 90px;
-      padding: 10px;
-      font-size: 20px;
-      border: 2px solid var(--input-b);
+      width: 95px;
+      padding: 9px;
+      border: 2px solid var(--input-border);
       border-radius: 8px;
-      background: var(--bg);
+      background: var(--input-bg);
       color: var(--fg);
       text-align: center;
     }
-    #settingsSaveBtn { width: 100%; margin-top: 8px; }
 
-    /* ---- Word count badge ---- */
-    #wordCountBadge {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-fg);
-      font-size: 20px;
-      font-weight: bold;
-      padding: 6px 18px;
-      border-radius: 50px;
-    }
-    #wordCountBadge.hidden { display: none; }
-
-    /* ---- Import ---- */
-    input[type="file"] { font-size: 18px; width: 100%; margin-bottom: 10px; }
-    #import-result { color: #2a9d2a; font-weight: bold; margin-top: 8px; font-size: 18px; }
-
-    /* ---- Learn area ---- */
-    #learn-area {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      align-items: stretch;
-    }
-    #word { min-height: 50px; }
-
-    /* ---- Summary ---- */
-    #finish {
-      font-size: 22px;
-      max-height: 80vh;
-      overflow-y: auto;
-      padding: 12px;
-      margin-top: 16px;
-      border: 1px solid var(--border);
+    #s_study_order {
+      width: min(230px, 52%);
+      min-width: 0;
+      padding: 9px 8px;
+      border: 2px solid var(--input-border);
       border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--fg);
+      font: inherit;
+      font-size: 15px;
     }
 
-    /* ================================================================
-       DEBUG OUTPUT — full screen width
-    ================================================================ */
+    .study-order-note {
+      margin: -5px 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    #settingsSaveBtn {
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    /* ============================================================
+       DEBUG / DATA TABLE
+    ============================================================ */
     #debug-output {
       width: 100%;
-      padding: 0 14px 32px;
       margin-top: 10px;
+      padding: 0 14px 32px;
     }
 
-    /* FIX: search-row có max-width bằng nút tạo mới (600px) */
+    .debug-tools {
+      max-width: 600px;
+      margin: 0 auto 10px;
+    }
+
     .search-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      width: min(600px, 100%);
       margin: 0 auto 10px;
-      max-width: 600px;
-      width: 100%;
     }
+
     .search-row input {
-      flex: 1 1 140px;
-      padding: 10px;
-      font-size: 18px;
-      border: 2px solid var(--input-b);
-      border-radius: 6px;
-      background: var(--bg);
-      color: var(--fg);
+      flex: 1 1 160px;
       min-width: 0;
+      padding: 10px;
+      border: 2px solid var(--input-border);
+      border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--fg);
+      font-size: 18px;
     }
 
-    #table-wrap { overflow-x: auto; width: 100%; }
+    #table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
 
-    table { width: 100%; border-collapse: collapse; font-size: 17px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
     th, td {
       padding: 8px 10px;
-      border: 1px solid var(--input-b);
+      border: 1px solid var(--input-border);
       text-align: left;
+      vertical-align: top;
       white-space: nowrap;
     }
-    th { background: var(--muted); }
-    td.col-mean    { white-space: normal; min-width: 120px; }
-    /* FIX: col-example giống col-mean — wrap, không tràn */
-    td.col-example { white-space: normal; min-width: 120px; max-width: 200px; word-break: break-word; }
 
-    @media (orientation: landscape) {
-      table { font-size: 18px; }
-      .search-row input { font-size: 20px; }
+    th { background: var(--soft); }
+
+    td.col-mean,
+    td.col-example {
+      white-space: normal;
+      min-width: 120px;
+      max-width: 220px;
+      word-break: break-word;
     }
 
-    /* ---- Edit form (create / inline row) ---- */
-    #edit-box {
-      padding: 12px;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      margin: 0 auto 12px;
-      max-width: 600px;
-    }
-    #edit-box label { display: block; margin-bottom: 6px; font-size: 18px; }
-    #edit-box input {
-      width: 100%;
-      padding: 10px;
-      font-size: 18px;
-      border: 2px solid var(--input-b);
-      border-radius: 6px;
-      margin-bottom: 10px;
-      background: var(--bg);
-      color: var(--fg);
+    td.col-phonetic {
+      white-space: normal;
+      min-width: 110px;
+      max-width: 180px;
+      word-break: break-word;
     }
 
-    /* ---- Pagination ---- */
     #pagination {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 10px;
     }
+
     #pagination button {
-      padding: 6px 14px;
-      font-size: 16px;
       min-width: unset;
+      padding: 6px 13px;
+      font-size: 15px;
     }
+
     #pagination button.active {
       background: var(--fg);
       color: var(--bg);
     }
+
     #page-info {
-      font-size: 15px;
-      opacity: 0.65;
       margin-top: 4px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    /* FIX: input trong inline edit của cột example — wrap giống mean */
-    td input.input-example {
+    #edit-box {
+      width: min(600px, 100%);
+      margin: 0 auto 12px;
+      padding: 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+    }
+
+    #edit-box label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
+
+    #edit-box input {
       width: 100%;
-      min-width: 100px;
-      max-width: 200px;
-      white-space: normal;
-      word-break: break-word;
+      margin-bottom: 10px;
+      padding: 9px;
+      border: 2px solid var(--input-border);
+      border-radius: 7px;
+      background: var(--input-bg);
+      color: var(--fg);
     }
-  </style>
-</head>
-<body>
 
-<button id="themeBtn" onclick="toggleTheme()">☀️</button>
-<button id="settingBtn" onclick="openSettings()">⚙️</button>
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 600px) {
+      body { font-size: 18px; }
+      .app-wrap { padding-left: 10px; padding-right: 10px; }
+      .vocab-title { font-size: clamp(19px, 5.8vw, 22px); padding: 15px 68px 12px 124px; white-space: nowrap; }
+      #learn-area {
+        --study-gap: 8px;
+        height: max(560px, calc(100vh - 76px));
+        height: max(560px, calc(100svh - 76px));
+        min-height: max(560px, calc(100vh - 76px));
+        min-height: max(560px, calc(100svh - 76px));
+        grid-template-rows: 40px 52px minmax(180px, 1fr) 120px 102px;
+        padding-left: 0;
+        padding-right: 0;
+        padding-bottom: 12px;
+      }
+      .study-meta-area { min-height: 52px; }
+      .study-status-meta { flex-wrap: wrap; align-content: center; }
+      .study-group-hint { font-size: 11px; padding: 4px 9px; }
+      .neutral-review-note, .balance-review-note { font-size: 9px; }
+      #suggest-slot { flex-basis: clamp(60px, 10svh, 86px); }
+      .auto-example { font-size: 12px; padding: 6px 9px; }
+      #word-row { gap: 9px; }
+      #word-row .word-main { max-width: calc(100% - 96px); }
+      #word-row #sentence { font-size: clamp(25px, 7.2vw, 40px); }
+      #word-row > button { flex-basis: 84px; width: 84px; min-width: 84px; min-height: 44px; font-size: 15px; }
+      #answer { padding: 5px 4px; }
+      #study-controls { gap: 8px; }
+      #study-controls .btn-row { gap: 8px; }
+      #study-controls button { min-height: 44px; padding: 7px 9px; }
+      .achievement-title { font-size: 16px; }
+      .achievement-date { font-size: 11px; }
+      .stat-label { font-size: 11px; }
+      .stat-value { font-size: 19px; }
+      .stat-box { padding: 2px 5px; }
+      .menu-file { align-items: stretch; flex-direction: column; }
+      .menu-file > button { width: 100%; }
+    }
 
-<!-- ===== SETTINGS PANEL ===== -->
+    @media (min-width: 900px) {
+      #learn-area { padding-left: 22px; padding-right: 22px; }
+      #word-row #sentence { font-size: clamp(42px, 4vw, 58px); }
+      #answer { max-width: 850px; margin-left: auto; margin-right: auto; }
+    }
 
-<div id="settingsOverlay" onclick="closeSettingsIfOutside(event)">
-  <div id="settingsPanel">
-    <h4>⚙️ Cài đặt thuật toán</h4>
-    <div class="setting-row">
-      <label>Nx multiplier<br><small style="font-size:15px;opacity:0.6">nhân điểm khi bấm N_point</small></label>
-      <input type="number" id="s_nx" step="0.1" min="1">
-    </div>
-    <div class="setting-row">
-      <label>Bonus base<br><small style="font-size:15px;opacity:0.6">điểm cộng cố định khi đúng / trừ khi sai &lt;10</small></label>
-      <input type="number" id="s_bonus_base" step="0.1" min="0">
-    </div>
-    <div class="setting-row">
-      <label>Bonus divisor<br><small style="font-size:15px;opacity:0.6">chia điểm hiện tại để tính bonus (5.5)</small></label>
-      <input type="number" id="s_bonus_div" step="0.1" min="0.1">
-    </div>
-    <div class="setting-row">
-      <label>Nx threshold<br><small style="font-size:15px;opacity:0.6">ngưỡng điểm đổi công thức Nx (45)</small></label>
-      <input type="number" id="s_nx_threshold" step="1" min="1">
-    </div>
-    <button id="settingsSaveBtn" onclick="saveSettings()">💾 Lưu cài đặt</button>
+    @media (max-height: 650px) {
+      #learn-area { min-height: 570px; }
+    }
+
+    @media (orientation: landscape) {
+      table { font-size: 17px; }
+      .search-row input { font-size: 19px; }
+    }
+
+
+
+    /* ============================================================
+       V5 — LEARNING GROUP MANAGER
+    ============================================================ */
+    #groupsOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2950;
+      align-items: flex-end;
+      justify-content: center;
+      background: var(--overlay);
+    }
+    #groupsOverlay.open { display: flex; }
+    #groupsPanel {
+      width: min(760px, 100%);
+      max-height: 94vh;
+      overflow-y: auto;
+      padding: 18px;
+      border: 2px solid var(--border);
+      border-bottom: 0;
+      border-radius: 16px 16px 0 0;
+      background: var(--bg);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .groups-head, .group-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .groups-head { margin-bottom: 10px; }
+    .groups-head h4 { font-size: 21px; }
+    .groups-subnote, .group-meta, .group-empty {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .groups-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .groups-toolbar button { flex: 1 1 190px; }
+    .group-editor {
+      margin: 14px 0;
+      padding: 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      background: var(--panel);
+    }
+    .group-editor h5 { font-size: 18px; margin-bottom: 10px; }
+    .group-field { margin: 10px 0; }
+    .group-field label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .group-field input, .group-field select {
+      width: 100%;
+      min-width: 0;
+      padding: 9px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--fg);
+      font: inherit;
+      font-size: 15px;
+    }
+    #groupWordPicker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-top: 8px;
+      padding: 8px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: var(--panel-2);
+    }
+    .group-word-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      min-width: 0;
+      padding: 7px;
+      border: 1px solid var(--input-border);
+      border-radius: 7px;
+      font-size: 13px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .group-word-option input { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 1px; }
+    .group-word-option span { min-width: 0; }
+    .group-editor-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .group-editor-actions button { flex: 1; }
+    #groupList { display: grid; gap: 9px; margin-top: 12px; }
+    .group-card {
+      padding: 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      background: var(--panel);
+    }
+    .group-card-title { font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
+    .group-type-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid var(--input-border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .group-members {
+      margin-top: 7px;
+      color: var(--fg);
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .group-card-actions { display: flex; gap: 7px; margin-top: 9px; }
+    .group-card-actions button { min-width: 0; padding: 6px 10px; font-size: 13px; }
+    .group-status { color: var(--muted); font-size: 12px; }
+    .test-db-note {
+      margin: 7px auto 0;
+      width: fit-content;
+      padding: 3px 8px;
+      border: 1px solid var(--input-border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .v3-settings-section {
+      margin: 14px 0 18px;
+      padding: 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      background: var(--panel);
+    }
+    .v3-settings-section h5 { font-size: 17px; margin-bottom: 12px; }
+    .v3-relation-grid { display: grid; gap: 6px; margin: 8px 0 14px; }
+    .v3-relation-head, .v3-relation-row {
+      display: grid;
+      grid-template-columns: minmax(88px, 1.25fr) minmax(66px, .8fr) minmax(66px, .8fr);
+      align-items: center;
+      gap: 7px;
+    }
+    .v3-relation-head { color: var(--muted); font-size: 11px; text-align: center; }
+    .v3-relation-row b { font-size: 12px; }
+    .v3-relation-row input {
+      width: 100%; min-width: 0; padding: 7px 4px;
+      border: 1px solid var(--input-border); border-radius: 7px;
+      background: var(--input-bg); color: var(--fg); text-align: center;
+      font: inherit; font-size: 14px;
+    }
+    .neutral-review-note {
+      margin: 0 auto 10px; padding: 7px 10px;
+      border: 1px dashed var(--input-border); border-radius: 8px;
+      color: var(--muted); font-size: 13px; text-align: center;
+    }
+    .balance-review-note {
+      margin: 0 auto 10px; padding: 7px 10px;
+      border: 1px solid var(--input-border); border-radius: 8px;
+      color: var(--fg); background: var(--soft);
+      font-size: 13px; text-align: center;
+    }
+    .v4-settings-section {
+      margin: 14px 0 18px; padding: 12px;
+      border: 1px solid var(--input-border); border-radius: 10px;
+      background: var(--panel);
+    }
+    .v4-settings-section h5 { font-size: 17px; margin-bottom: 10px; }
+    .v4-settings-help { color: var(--muted); font-size: 12px; line-height: 1.45; margin: -3px 0 12px; }
+    .group-anti-state { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    @media (max-width: 520px) {
+      #groupsPanel { padding: 14px 12px 22px; }
+      #groupWordPicker { grid-template-columns: 1fr; }
+      .groups-head h4 { font-size: 19px; }
+      .v3-settings-section { padding: 10px; }
+    }
+
+  </style></head>
+<body class="dark">
+  <button id="menuBtn" type="button" onclick="toggleMenu()" aria-label="Mở menu" title="Menu">☰</button>
+  <button id="settingBtn" type="button" onclick="openSettings()" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
+  <button id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Chuyển sang sáng" title="Chuyển sang sáng">☀️</button>
+
+
+  <div id="achievementOverlay" onclick="closeAchievementIfOutside(event)">
+    <section id="achievement-card" aria-label="Thành tích hôm nay" role="dialog" aria-modal="true">
+      <div class="achievement-head">
+        <div class="achievement-title">📊 Thành tích hôm nay</div>
+        <div class="achievement-head-actions">
+          <div id="achievement-date" class="achievement-date"></div>
+          <button type="button" class="achievement-close" onclick="closeAchievement()" aria-label="Đóng thành tích">✕</button>
+        </div>
+      </div>
+      <div class="achievement-grid">
+        <div class="stat-box"><span class="stat-label">Đã kiểm tra</span><span id="stat-checked" class="stat-value">0</span></div>
+        <div class="stat-box"><span class="stat-label">Cần kiểm tra</span><span id="stat-due" class="stat-value">0</span></div>
+        <div class="stat-box"><span class="stat-label">So với hôm qua</span><span id="stat-delta" class="stat-value">—</span></div>
+      </div>
+    </section>
   </div>
-</div>
 
-<!-- ===== CENTERED WRAPPER ===== -->
-
-<div class="app-wrap">
-
-  <!-- ===== TIÊU ĐỀ ===== -->
-
-  <div class="vocab-title">Vocabulary</div>
-
-  <!-- ===== IMPORT / EXPORT ===== -->
-
-  <input type="file" id="jsonFile" accept=".json">
-  <div class="btn-row">
-    <button onclick="importJSON()">Nhập dữ liệu</button>
-    <button onclick="exportJSON()">Xuất JSON</button>
-    <button id="btnToggleDebug" onclick="toggleDebug()">Show DS</button>
-  </div>
-  <div id="import-result"></div>
-  <hr>
-
-  <!-- ===== HỌC TỪ ===== -->
-
-  <div id="learn-area">
-    <div id="wordCountBadge" class="hidden"></div>
-
-    <!-- #word: chứa Suggest btn + word-row + suggest-box -->
-    <div id="word"></div>
-
-    <!-- #answer: reserved space 180px min-height -->
-    <div id="answer"></div>
-
-    <div class="btn-row">
-      <button class="learn" onclick="backWord()">Back</button>
-      <button class="learn" onclick="nextWord()">Next</button>
+  <div id="menuOverlay" onclick="closeMenuIfOutside(event)">
+    <div id="menuPanel" role="dialog" aria-modal="true" aria-label="Menu dữ liệu">
+      <div class="menu-head">
+        <h4>☰ Menu</h4>
+        <button id="menuCloseBtn" type="button" onclick="closeMenu()" aria-label="Đóng menu">✕</button>
+      </div>
+      <div class="menu-file">
+        <button type="button" onclick="chooseJSONFile()">📁 Chọn file JSON</button>
+        <div id="selected-file" class="selected-file">Chưa chọn file</div>
+      </div>
+      <div class="menu-actions">
+        <button type="button" onclick="importJSON(); closeMenu()">Nhập dữ liệu</button>
+        <button type="button" onclick="exportJSON(); closeMenu()">Xuất JSON</button>
+        <button id="btnToggleDebug" type="button" onclick="toggleDebug(); closeMenu()">Show DS</button>
+        <button type="button" onclick="openGroupManager(); closeMenu()">Nhóm liên kết</button>
+        <button type="button" onclick="closeMenu(); openAchievement()">📊 Thành tích hôm nay</button>
+        <button type="button" onclick="deleteAllWords(); closeMenu()">Xóa toàn bộ</button>
+      </div>
+      <div class="menu-note">V5.3 · bố cục học cố định; dữ liệu và thuật toán được giữ nguyên.</div>
     </div>
-    <div class="btn-row">
-      <button id="btnFinish" onclick="finish()">Finish</button>
-      <button id="btnStart"  onclick="start()" style="display:none">Start</button>
-    </div>
-
   </div>
 
-  <div id="finish"></div>
+  <div id="groupsOverlay" onclick="closeGroupManagerIfOutside(event)">
+    <div id="groupsPanel" role="dialog" aria-modal="true" aria-label="Quản lý nhóm liên kết">
+      <div class="groups-head">
+        <h4>🔗 Nhóm liên kết từ vựng</h4>
+        <button type="button" onclick="closeGroupManager()" aria-label="Đóng">✕</button>
+      </div>
+      <div class="groups-subnote">
+        V5: quản lý nhóm, bắt kịp điểm/lịch và cân bằng nhóm.
+      </div>
+      <div id="groupSummary" class="group-meta"></div>
+      <div class="groups-toolbar">
+        <button type="button" onclick="refreshAutoSameFormGroups(true, () => renderGroupManager())">Quét từ cùng cách viết</button>
+        <button type="button" onclick="showGroupEditor()">+ Tạo nhóm thủ công</button>
+      </div>
+      <div id="group-editor" class="group-editor" style="display:none"></div>
+      <div class="group-card-head">
+        <b>Danh sách nhóm</b>
+        <span id="groupCount" class="group-status"></span>
+      </div>
+      <div id="groupList"></div>
+    </div>
+  </div>
 
-</div><!-- end .app-wrap -->
+  <div id="settingsOverlay" onclick="closeSettingsIfOutside(event)">
+    <div id="settingsPanel" role="dialog" aria-modal="true" aria-label="Cài đặt thuật toán">
+      <h4>⚙️ Cài đặt</h4>
+      <div class="setting-row">
+        <label for="s_study_order">Thứ tự kiểm tra từ<br><small>Chọn cách lấy từ để học</small></label>
+        <select id="s_study_order" onchange="changeStudyOrder()">
+          <option value="points">Mặc định (điểm thấp trước)</option>
+          <option value="random">Ngẫu nhiên</option>
+        </select>
+      </div>
+      <div class="study-order-note">Thay đổi sẽ được lưu ngay và tải lại danh sách từ hôm nay.</div>
+      <div class="setting-row">
+        <label for="s_auto_same_example">Tự hiện ví dụ cho từ cùng cách viết<br><small>Không cần bấm Suggest</small></label>
+        <input type="checkbox" id="s_auto_same_example" style="width:22px;height:22px;flex:0 0 auto">
+      </div>
+      <div class="study-order-note">Ví dụ tự động chỉ áp dụng cho nhóm cùng cách viết. Từ chưa đến hạn vẫn không được thêm vào bài hôm nay.</div>
 
-<!-- ===== DEBUG — full width ===== -->
+      <div class="v3-settings-section">
+        <h5>Liên kết điểm và lịch ôn (V3)</h5>
+        <div class="setting-row">
+          <label for="s_catch_enabled">Bật cộng điểm bắt kịp<br><small>Chỉ cộng thêm khi trả lời đúng</small></label>
+          <input type="checkbox" id="s_catch_enabled" style="width:22px;height:22px;flex:0 0 auto">
+        </div>
+        <div class="setting-row">
+          <label for="s_schedule_enabled">Bật hội tụ lịch ôn<br><small>Ngày ôn tiến dần về ngày của điểm mốc</small></label>
+          <input type="checkbox" id="s_schedule_enabled" style="width:22px;height:22px;flex:0 0 auto">
+        </div>
+        <div class="setting-row"><label for="s_snap_min">Ngưỡng làm tròn tối thiểu</label><input type="number" id="s_snap_min" min="0" step="0.1"></div>
+        <div class="setting-row"><label for="s_snap_ratio">Ngưỡng làm tròn theo điểm mốc (%)</label><input type="number" id="s_snap_ratio" min="0" max="100" step="1"></div>
+        <div class="settings-note">Tỷ lệ theo loại liên kết (giá trị 0–100%).</div>
+        <div class="v3-relation-grid">
+          <div class="v3-relation-head"><span>Loại nhóm</span><span>Bắt kịp điểm</span><span>Hội tụ lịch</span></div>
+          <div class="v3-relation-row"><b>Cùng cách viết</b><input id="s_rate_same" type="number" min="0" max="100" step="1"><input id="s_schedule_same" type="number" min="0" max="100" step="1"></div>
+          <div class="v3-relation-row"><b>Cùng họ từ</b><input id="s_rate_family" type="number" min="0" max="100" step="1"><input id="s_schedule_family" type="number" min="0" max="100" step="1"></div>
+          <div class="v3-relation-row"><b>Đồng nghĩa</b><input id="s_rate_synonym" type="number" min="0" max="100" step="1"><input id="s_schedule_synonym" type="number" min="0" max="100" step="1"></div>
+          <div class="v3-relation-row"><b>Tùy chỉnh</b><input id="s_rate_custom" type="number" min="0" max="100" step="1"><input id="s_schedule_custom" type="number" min="0" max="100" step="1"></div>
+        </div>
+        <div class="setting-row"><label for="s_early_days">Chênh lệch ngày tối đa để đồng bộ<br><small>0 = chỉ đồng bộ khi cùng ngày</small></label><input type="number" id="s_early_days" min="0" max="7" step="1"></div>
+        <div class="setting-row">
+          <label for="s_sync_dates">Đồng bộ ngày khi bằng điểm<br><small>Chọn ngày sớm nhất trong phạm vi cho phép</small></label>
+          <input type="checkbox" id="s_sync_dates" style="width:22px;height:22px;flex:0 0 auto">
+        </div>
+        <div class="setting-row">
+          <label for="s_neutral_review">Tạo lượt kiểm tra trung hòa khi bị kéo lịch sớm<br><small>Trả lời đúng giữ nguyên điểm; sai vẫn bị trừ</small></label>
+          <input type="checkbox" id="s_neutral_review" style="width:22px;height:22px;flex:0 0 auto">
+        </div>
+        <div class="study-order-note">Ngày chung luôn chọn ngày sớm nhất. Không kéo thành viên có lịch cách xa hơn số ngày cho phép.</div>
+      </div>
 
-<div id="debug-output"></div>
+      <div class="v4-settings-section">
+        <h5>Chống dao động và cân bằng nhóm (V5.2)</h5>
+        <div class="setting-row">
+          <label for="s_anti_oscillation">Theo dõi từ thay phiên dẫn đầu<br><small>Kích hoạt lượt cân bằng khi đổi vị trí nhiều lần</small></label>
+          <input type="checkbox" id="s_anti_oscillation" style="width:22px;height:22px;flex:0 0 auto">
+        </div>
+        <div class="setting-row">
+          <label for="s_leader_switch_limit">Số lần đổi vị trí dẫn đầu<br><small>Đạt ngưỡng thì tạo lượt cân bằng</small></label>
+          <input type="number" id="s_leader_switch_limit" min="1" max="10" step="1">
+        </div>
+        <div class="setting-row">
+          <label for="s_force_equalize_balance">Đồng bộ điểm sau lượt cân bằng nếu tất cả đúng<br><small>Nâng các thành viên trong lượt lên điểm cao nhất của lượt</small></label>
+          <input type="checkbox" id="s_force_equalize_balance" style="width:22px;height:22px;flex:0 0 auto">
+        </div>
+        <div class="v4-settings-help">Lượt cân bằng chỉ gồm các thành viên có lịch nằm trong cửa sổ đồng bộ. Các từ còn cách ngày ôn quá xa không bị kéo vào kiểm tra. Nếu có thành viên trả lời sai, không ép các thành viên đó bằng điểm.</div>
+      </div>
 
+      <div class="settings-note">Tham số công thức tính điểm gốc (giữ nguyên):</div>
+      <div class="setting-row"><label>Nx multiplier<br><small>nhân điểm khi bấm N_point</small></label><input type="number" id="s_nx" step="0.1" min="1"></div>
+      <div class="setting-row"><label>Bonus base<br><small>điểm cộng cố định khi đúng / trừ khi sai &lt;10</small></label><input type="number" id="s_bonus_base" step="0.1" min="0"></div>
+      <div class="setting-row"><label>Bonus divisor<br><small>chia điểm hiện tại để tính bonus</small></label><input type="number" id="s_bonus_div" step="0.1" min="0.1"></div>
+      <div class="setting-row"><label>Nx threshold<br><small>ngưỡng điểm đổi công thức Nx</small></label><input type="number" id="s_nx_threshold" step="1" min="1"></div>
+      <div class="settings-note">Cài đặt được lưu trong trình duyệt và cũng được đóng gói trong file JSON khi xuất dữ liệu.</div>
+      <div class="group-editor-actions">
+        <button id="settingsResetBtn" type="button" onclick="resetSettings()">↺ Mặc định</button>
+        <button id="settingsSaveBtn" type="button" onclick="saveSettings()">💾 Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-wrap">
+    <div class="vocab-title">Vocabulary</div>
+    
+    <input type="file" id="jsonFile" accept=".json" hidden>
+    <div id="import-result" aria-live="polite"></div>
+
+    <div id="learn-area" aria-label="Khu vực kiểm tra từ vựng">
+      <div id="wordCountBadge" class="word-count-badge">📚 0 từ hôm nay</div>
+      <div id="studyMetaArea" class="study-meta-area" aria-live="polite">
+        <div id="studyGroupMeta" class="study-group-meta"><span class="study-meta-placeholder">&nbsp;</span></div>
+        <div id="studyStatusMeta" class="study-status-meta"></div>
+      </div>
+      <div id="word" aria-live="polite"></div>
+      <div id="answer" aria-live="polite"></div>
+      <div id="study-controls">
+        <div class="btn-row nav-row">
+          <button class="learn" type="button" onclick="backWord()">Back</button>
+          <button class="learn" type="button" onclick="nextWord()">Next</button>
+        </div>
+        <div class="btn-row finish-row">
+          <button id="btnFinish" type="button" onclick="finish()">Finish</button>
+          <button id="btnStart" type="button" onclick="start()" style="display:none">Start</button>
+        </div>
+      </div>
+    </div>
+    <div id="finish"></div>
+  </div>
+  <div id="debug-output"></div>
+</body>
 <script>
+
+
 /* ============================================================
-   THEME
+   DATABASE / STORAGE NAMESPACE
+   - This page is isolated from other language pages.
+   - Chinese page: MyDB
+   - English page can use: MyDB_English
 ============================================================ */
-let isDark = false;
-function toggleTheme() {
-  isDark = !isDark;
-  document.body.classList.toggle("dark", isDark);
-  document.getElementById("themeBtn").textContent = isDark ? "🌙" : "☀️";
+// V5 production build: reuse the exact database name from V0.
+// Upgrade from DB version 1 to 2 adds stable IDs and linked-group stores without deleting old words.
+const DB_NAME = "MyDB";
+const STORAGE_NS = DB_NAME + ":";
+const THEME_KEY = STORAGE_NS + "vocab_theme";
+let isDark = true;
+function applyTheme(dark){ isDark=!!dark; document.body.classList.toggle('dark',isDark); const b=document.getElementById('themeBtn'); if(b)b.textContent=isDark?'☀️':'🌙'; }
+function loadTheme(){ applyTheme(localStorage.getItem(THEME_KEY)!=='light'); }
+function toggleTheme(){ applyTheme(!isDark); localStorage.setItem(THEME_KEY,isDark?'dark':'light'); }
+
+/* ============================================================
+   MENU
+============================================================ */
+function toggleMenu(){ document.getElementById("menuOverlay").classList.toggle("open"); }
+function closeMenu(){ document.getElementById("menuOverlay").classList.remove("open"); }
+function closeMenuIfOutside(e){ if(e.target===document.getElementById("menuOverlay")) closeMenu(); }
+function openAchievement(){
+  renderAchievement();
+  document.getElementById("achievementOverlay").classList.add("open");
 }
+function closeAchievement(){ document.getElementById("achievementOverlay").classList.remove("open"); }
+function closeAchievementIfOutside(e){ if(e.target===document.getElementById("achievementOverlay")) closeAchievement(); }
+function chooseJSONFile(){ document.getElementById("jsonFile").click(); }
+const jsonFileEl = document.getElementById("jsonFile");
+if (jsonFileEl) jsonFileEl.addEventListener("change", () => {
+  const file = jsonFileEl.files[0];
+  const label = document.getElementById("selected-file");
+  if (label) label.textContent = file ? file.name : "Chưa chọn file";
+});
 
 /* ============================================================
    SETTINGS
 ============================================================ */
-const SETTINGS_KEY     = "vocab_settings";
-const DEFAULT_SETTINGS = { nx: 1.5, bonus_base: 1.5, bonus_div: 5.5, nx_threshold: 45 };
-let cfg = { ...DEFAULT_SETTINGS };
+const SETTINGS_KEY     = STORAGE_NS + "vocab_settings";
+const DEFAULT_SETTINGS = {
+  nx: 1.5,
+  bonus_base: 1.5,
+  bonus_div: 5.5,
+  nx_threshold: 45,
+  studyOrder: "points",
+  autoShowSameFormExample: true,
+
+  catchUpEnabled: true,
+  scheduleCatchUpEnabled: true,
+  snapGapMin: 2,
+  snapGapRatio: 0.05,
+  earlyReviewDays: 1,
+  syncEqualScoreDates: true,
+  neutralSyncReviewEnabled: true,
+  dateSyncPolicy: "earliest",
+  scoreDecimals: 2,
+
+  antiOscillationEnabled: true,
+  leaderSwitchLimit: 2,
+  forceEqualizeAfterBalanceRound: true,
+
+  relationRules: {
+    same_form:  { catchUpRate: 0.30, scheduleCatchUpRate: 0.30 },
+    word_family:{ catchUpRate: 0.20, scheduleCatchUpRate: 0.20 },
+    synonym:    { catchUpRate: 0.12, scheduleCatchUpRate: 0.12 },
+    custom:     { catchUpRate: 0.15, scheduleCatchUpRate: 0.15 }
+  }
+};
+let cfg = structuredClone(DEFAULT_SETTINGS);
+
+function clampNumber(value, min, max, fallback) {
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+}
+
+function mergeSettings(saved) {
+  const merged = { ...DEFAULT_SETTINGS, ...(saved && typeof saved === "object" ? saved : {}) };
+  merged.relationRules = {};
+  for (const type of Object.keys(DEFAULT_SETTINGS.relationRules)) {
+    merged.relationRules[type] = {
+      ...DEFAULT_SETTINGS.relationRules[type],
+      ...(saved?.relationRules?.[type] || {})
+    };
+    merged.relationRules[type].catchUpRate = clampNumber(
+      merged.relationRules[type].catchUpRate, 0, 1, DEFAULT_SETTINGS.relationRules[type].catchUpRate
+    );
+    merged.relationRules[type].scheduleCatchUpRate = clampNumber(
+      merged.relationRules[type].scheduleCatchUpRate, 0, 1, DEFAULT_SETTINGS.relationRules[type].scheduleCatchUpRate
+    );
+  }
+  merged.studyOrder = merged.studyOrder === "random" ? "random" : "points";
+  merged.autoShowSameFormExample = merged.autoShowSameFormExample !== false;
+  merged.catchUpEnabled = merged.catchUpEnabled !== false;
+  merged.scheduleCatchUpEnabled = merged.scheduleCatchUpEnabled !== false;
+  merged.syncEqualScoreDates = merged.syncEqualScoreDates !== false;
+  merged.neutralSyncReviewEnabled = merged.neutralSyncReviewEnabled !== false;
+  merged.antiOscillationEnabled = merged.antiOscillationEnabled !== false;
+  merged.leaderSwitchLimit = Math.round(clampNumber(merged.leaderSwitchLimit, 1, 10, DEFAULT_SETTINGS.leaderSwitchLimit));
+  merged.forceEqualizeAfterBalanceRound = merged.forceEqualizeAfterBalanceRound !== false;
+  merged.snapGapMin = clampNumber(merged.snapGapMin, 0, 1000000, DEFAULT_SETTINGS.snapGapMin);
+  merged.snapGapRatio = clampNumber(merged.snapGapRatio, 0, 1, DEFAULT_SETTINGS.snapGapRatio);
+  merged.earlyReviewDays = Math.round(clampNumber(merged.earlyReviewDays, 0, 7, DEFAULT_SETTINGS.earlyReviewDays));
+  merged.dateSyncPolicy = "earliest";
+  merged.scoreDecimals = 2;
+  return merged;
+}
 
 function loadSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
-    if (saved) cfg = { ...DEFAULT_SETTINGS, ...saved };
-  } catch { }
+    cfg = mergeSettings(saved);
+  } catch {
+    cfg = mergeSettings(null);
+  }
+}
+
+function writeSettingsFromForm() {
+  cfg.nx = clampNumber(document.getElementById("s_nx").value, 1, 100, DEFAULT_SETTINGS.nx);
+  cfg.bonus_base = clampNumber(document.getElementById("s_bonus_base").value, 0, 100000, DEFAULT_SETTINGS.bonus_base);
+  cfg.bonus_div = clampNumber(document.getElementById("s_bonus_div").value, 0.1, 100000, DEFAULT_SETTINGS.bonus_div);
+  cfg.nx_threshold = clampNumber(document.getElementById("s_nx_threshold").value, 1, 100000, DEFAULT_SETTINGS.nx_threshold);
+  cfg.catchUpEnabled = !!document.getElementById("s_catch_enabled").checked;
+  cfg.scheduleCatchUpEnabled = !!document.getElementById("s_schedule_enabled").checked;
+  cfg.snapGapMin = clampNumber(document.getElementById("s_snap_min").value, 0, 1000000, DEFAULT_SETTINGS.snapGapMin);
+  cfg.snapGapRatio = clampNumber(document.getElementById("s_snap_ratio").value, 0, 100, DEFAULT_SETTINGS.snapGapRatio * 100) / 100;
+  cfg.earlyReviewDays = Math.round(clampNumber(document.getElementById("s_early_days").value, 0, 7, DEFAULT_SETTINGS.earlyReviewDays));
+  cfg.syncEqualScoreDates = !!document.getElementById("s_sync_dates").checked;
+  cfg.neutralSyncReviewEnabled = !!document.getElementById("s_neutral_review").checked;
+  cfg.antiOscillationEnabled = !!document.getElementById("s_anti_oscillation").checked;
+  cfg.leaderSwitchLimit = Math.round(clampNumber(document.getElementById("s_leader_switch_limit").value, 1, 10, DEFAULT_SETTINGS.leaderSwitchLimit));
+  cfg.forceEqualizeAfterBalanceRound = !!document.getElementById("s_force_equalize_balance").checked;
+  const map = {
+    same_form: ["s_rate_same", "s_schedule_same"],
+    word_family: ["s_rate_family", "s_schedule_family"],
+    synonym: ["s_rate_synonym", "s_schedule_synonym"],
+    custom: ["s_rate_custom", "s_schedule_custom"]
+  };
+  for (const [type, ids] of Object.entries(map)) {
+    cfg.relationRules[type].catchUpRate = clampNumber(document.getElementById(ids[0]).value, 0, 100, DEFAULT_SETTINGS.relationRules[type].catchUpRate * 100) / 100;
+    cfg.relationRules[type].scheduleCatchUpRate = clampNumber(document.getElementById(ids[1]).value, 0, 100, DEFAULT_SETTINGS.relationRules[type].scheduleCatchUpRate * 100) / 100;
+  }
+  cfg.dateSyncPolicy = "earliest";
+  cfg.scoreDecimals = 2;
+}
+
+function fillSettingsForm() {
+  document.getElementById("s_nx").value = cfg.nx;
+  document.getElementById("s_bonus_base").value = cfg.bonus_base;
+  document.getElementById("s_bonus_div").value = cfg.bonus_div;
+  document.getElementById("s_nx_threshold").value = cfg.nx_threshold;
+  document.getElementById("s_study_order").value = cfg.studyOrder;
+  document.getElementById("s_auto_same_example").checked = cfg.autoShowSameFormExample;
+  document.getElementById("s_catch_enabled").checked = cfg.catchUpEnabled;
+  document.getElementById("s_schedule_enabled").checked = cfg.scheduleCatchUpEnabled;
+  document.getElementById("s_snap_min").value = cfg.snapGapMin;
+  document.getElementById("s_snap_ratio").value = Math.round(cfg.snapGapRatio * 10000) / 100;
+  document.getElementById("s_early_days").value = cfg.earlyReviewDays;
+  document.getElementById("s_sync_dates").checked = cfg.syncEqualScoreDates;
+  document.getElementById("s_neutral_review").checked = cfg.neutralSyncReviewEnabled;
+  document.getElementById("s_anti_oscillation").checked = cfg.antiOscillationEnabled;
+  document.getElementById("s_leader_switch_limit").value = cfg.leaderSwitchLimit;
+  document.getElementById("s_force_equalize_balance").checked = cfg.forceEqualizeAfterBalanceRound;
+  const map = {
+    same_form: ["s_rate_same", "s_schedule_same"],
+    word_family: ["s_rate_family", "s_schedule_family"],
+    synonym: ["s_rate_synonym", "s_schedule_synonym"],
+    custom: ["s_rate_custom", "s_schedule_custom"]
+  };
+  for (const [type, ids] of Object.entries(map)) {
+    document.getElementById(ids[0]).value = Math.round(cfg.relationRules[type].catchUpRate * 100);
+    document.getElementById(ids[1]).value = Math.round(cfg.relationRules[type].scheduleCatchUpRate * 100);
+  }
 }
 
 function openSettings() {
   loadSettings();
-  document.getElementById("s_nx").value           = cfg.nx;
-  document.getElementById("s_bonus_base").value   = cfg.bonus_base;
-  document.getElementById("s_bonus_div").value    = cfg.bonus_div;
-  document.getElementById("s_nx_threshold").value = cfg.nx_threshold;
+  fillSettingsForm();
   document.getElementById("settingsOverlay").classList.add("open");
 }
 
+function changeStudyOrder() {
+  const selector = document.getElementById("s_study_order");
+  const nextOrder = selector && selector.value === "random" ? "random" : "points";
+  if (nextOrder === cfg.studyOrder) return;
+  // Changing the order saves only this setting; other unsaved form edits remain untouched.
+  cfg.studyOrder = nextOrder;
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg));
+  if (db) takeVocabulary();
+}
+
+function resetSettings() {
+  if (!confirm("Khôi phục toàn bộ cài đặt thuật toán về giá trị mặc định? Dữ liệu từ vựng và nhóm liên kết không bị thay đổi.")) return;
+  cfg = mergeSettings(DEFAULT_SETTINGS);
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg));
+  fillSettingsForm();
+  if (db) takeVocabulary();
+}
+
 function saveSettings() {
-  cfg.nx           = Number(document.getElementById("s_nx").value)           || DEFAULT_SETTINGS.nx;
-  cfg.bonus_base   = Number(document.getElementById("s_bonus_base").value)   || DEFAULT_SETTINGS.bonus_base;
-  cfg.bonus_div    = Number(document.getElementById("s_bonus_div").value)    || DEFAULT_SETTINGS.bonus_div;
-  cfg.nx_threshold = Number(document.getElementById("s_nx_threshold").value) || DEFAULT_SETTINGS.nx_threshold;
+  writeSettingsFromForm();
+  const selector = document.getElementById("s_study_order");
+  cfg.studyOrder = selector && selector.value === "random" ? "random" : "points";
+  cfg.autoShowSameFormExample = !!document.getElementById("s_auto_same_example").checked;
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg));
   document.getElementById("settingsOverlay").classList.remove("open");
+  if (db) takeVocabulary();
 }
 
 function closeSettingsIfOutside(e) {
@@ -466,25 +1432,65 @@ function closeSettingsIfOutside(e) {
    INDEXEDDB
 ============================================================ */
 let db;
-const dbReq = indexedDB.open("MyDB", 1);
+const DB_VERSION = 2;
+const dbReq = indexedDB.open(DB_NAME, DB_VERSION);
 
 dbReq.onupgradeneeded = e => {
   const d = e.target.result;
-  if (d.objectStoreNames.contains("words")) return;
-  const store = d.createObjectStore("words", { keyPath: "key" });
-  store.createIndex("word",              "word");
-  store.createIndex("type",              "type");
-  store.createIndex("mean",              "mean");
-  store.createIndex("next_reading_time", "next_reading_time");
+  let wordsStore;
+  if (!d.objectStoreNames.contains("words")) {
+    wordsStore = d.createObjectStore("words", { keyPath: "key" });
+  } else {
+    wordsStore = e.target.transaction.objectStore("words");
+  }
+  if (!wordsStore.indexNames.contains("word")) wordsStore.createIndex("word", "word");
+  if (!wordsStore.indexNames.contains("type")) wordsStore.createIndex("type", "type");
+  if (!wordsStore.indexNames.contains("mean")) wordsStore.createIndex("mean", "mean");
+  if (!wordsStore.indexNames.contains("next_reading_time")) wordsStore.createIndex("next_reading_time", "next_reading_time");
+  if (!wordsStore.indexNames.contains("id")) wordsStore.createIndex("id", "id", { unique: false });
+
+  // V0 -> V5 migration: add stable IDs without changing keyPath or deleting any word data.
+  // Existing IDs are preserved; missing IDs are generated exactly once during the upgrade.
+  const seenSenseIds = new Set();
+  const cursorReq = wordsStore.openCursor();
+  cursorReq.onsuccess = ev => {
+    const cursor = ev.target.result;
+    if (!cursor) return;
+    const row = cursor.value;
+    if (!row.id || seenSenseIds.has(row.id)) row.id = makeId("sense");
+    seenSenseIds.add(row.id);
+    cursor.update(row);
+    cursor.continue();
+  };
+
+  if (!d.objectStoreNames.contains("learning_groups")) {
+    const groupsStore = d.createObjectStore("learning_groups", { keyPath: "id" });
+    groupsStore.createIndex("relationType", "relationType", { unique: false });
+    groupsStore.createIndex("name", "name", { unique: false });
+  }
+  if (!d.objectStoreNames.contains("sync_reviews")) {
+    const syncStore = d.createObjectStore("sync_reviews", { keyPath: "id" });
+    syncStore.createIndex("groupId", "groupId", { unique: false });
+    syncStore.createIndex("status", "status", { unique: false });
+    syncStore.createIndex("targetDate", "targetDate", { unique: false });
+  }
 };
 
 dbReq.onsuccess = e => {
   db = e.target.result;
+  db.onversionchange = () => { db.close(); alert("Database đã được nâng cấp ở tab khác. Vui lòng tải lại trang."); };
   loadSettings();
-  takeVocabulary();
+  // Ensure same-form groups exist even when this database was populated by an older V1 import.
+  refreshAutoSameFormGroups(() => {
+    readDailyState();
+    readDueSnapshot();
+    renderAchievement();
+    takeVocabulary();
+  });
 };
 
-dbReq.onerror = () => alert("Lỗi mở IndexedDB");
+dbReq.onerror = () => alert(`Không thể mở database ${DB_NAME}. Dữ liệu hiện có không bị xóa; hãy kiểm tra lỗi trình duyệt hoặc đóng tab cũ rồi thử lại.`);
+dbReq.onblocked = () => alert(`Database ${DB_NAME} đang được một tab phiên bản cũ giữ. Hãy đóng các tab Vocabulary cũ rồi tải lại V5 để hoàn tất nâng cấp an toàn.`);
 
 /* ============================================================
    HELPERS
@@ -496,13 +1502,38 @@ const today = () => {
 
 const getStore    = (mode) => db.transaction("words", mode).objectStore("words");
 const setEl       = (id, html) => document.getElementById(id).innerHTML = html;
+const escapeHtml = value => String(value ?? "")
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;")
+  .replace(/'/g, "&#39;");
+
+const escapeAttr = value => escapeHtml(value);
+const makeId = (prefix = "id") => {
+  const token = (globalThis.crypto && typeof crypto.randomUUID === "function")
+    ? crypto.randomUUID().replace(/-/g, "")
+    : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+  return `${prefix}_${token}`;
+};
+const normalizeWord = value => String(value || "").normalize("NFKC").trim().toLocaleLowerCase().replace(/\s+/g, " ");
+const RELATION_TYPES = ["same_form", "word_family", "synonym", "custom"];
+const RELATION_LABELS = {
+  same_form: "Cùng cách viết",
+  word_family: "Cùng họ từ",
+  synonym: "Đồng nghĩa / gần nghĩa",
+  custom: "Nhóm tùy chỉnh"
+};
+const getNamedStore = (name, mode) => db.transaction(name, mode).objectStore(name);
+
 const showLearnBtns = (show) =>
   document.querySelectorAll(".learn").forEach(b => b.style.display = show ? "inline-block" : "none");
 
 function setWordCountBadge(n) {
   const badge = document.getElementById("wordCountBadge");
-  if (n > 0) { badge.textContent = `📚 ${n} từ hôm nay`; badge.classList.remove("hidden"); }
-  else        { badge.classList.add("hidden"); }
+  if (!badge) return;
+  badge.textContent = `📚 ${Number(n) || 0} từ hôm nay`;
+  badge.classList.remove("hidden");
 }
 
 /* ============================================================
@@ -519,6 +1550,78 @@ function keyIndex(key) {
 function keyByIndex(i) { return _keyMap[i]; }
 
 /* ============================================================
+   DAILY ACHIEVEMENT — chỉ thêm phần thống kê, không thay đổi
+   logic học/điểm/lịch ôn của index.html
+============================================================ */
+const DAILY_KEY = STORAGE_NS + "vocab_daily_state";
+const DUE_SNAPSHOT_KEY = STORAGE_NS + "vocab_due_snapshot";
+let dailyState = { date: today(), checkedKeys: [] };
+let yesterdayDueCount = null;
+let todayDueCount = 0;
+
+const getYesterday = () => {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+};
+
+function readDailyState(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(DAILY_KEY));
+    if (saved?.date === today() && Array.isArray(saved.checkedKeys)) {
+      dailyState = { date: today(), checkedKeys: [...new Set(saved.checkedKeys)] }; return;
+    }
+  } catch {}
+  dailyState = { date: today(), checkedKeys: [] }; saveDailyState();
+}
+function saveDailyState(){ localStorage.setItem(DAILY_KEY, JSON.stringify({date: today(), checkedKeys:[...new Set(dailyState.checkedKeys)]})); }
+function readDueSnapshot(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(DUE_SNAPSHOT_KEY));
+    if (saved?.date === today()) { todayDueCount = Number(saved.count)||0; yesterdayDueCount = saved.prevDate===getYesterday() && Number.isFinite(Number(saved.prevCount)) ? Number(saved.prevCount) : null; return true; }
+    yesterdayDueCount = saved?.date===getYesterday() && Number.isFinite(Number(saved.count)) ? Number(saved.count) : null;
+    todayDueCount = 0; return false;
+  } catch { yesterdayDueCount=null; todayDueCount=0; return false; }
+}
+function ensureTodayDueSnapshot(n){
+  const count=Number(n)||0;
+  if(readDueSnapshot()){renderAchievement();return;}
+  const prev=yesterdayDueCount; todayDueCount=count;
+  localStorage.setItem(DUE_SNAPSHOT_KEY, JSON.stringify({date:today(),count:todayDueCount,prevDate:prev===null?null:getYesterday(),prevCount:prev}));
+  renderAchievement();
+}
+function markDailyChecked(w){ const key=w.key || `${w.word}|${w.type}|${w.mean}`; if(!dailyState.checkedKeys.includes(key)){dailyState.checkedKeys.push(key);saveDailyState();} renderAchievement(); }
+function resetDailyProgressForReplacement(){
+  dailyState = { date: today(), checkedKeys: [] };
+  saveDailyState();
+  yesterdayDueCount = null;
+  todayDueCount = 0;
+  try { localStorage.removeItem(DUE_SNAPSHOT_KEY); } catch {}
+  renderAchievement();
+}
+function renderAchievement(){
+  const a = document.getElementById('achievement-date');
+  const c = document.getElementById('stat-checked');
+  const d = document.getElementById('stat-due');
+  const delta = document.getElementById('stat-delta');
+  if (!a || !c || !d || !delta) return;
+
+  c.textContent = dailyState.checkedKeys.length;
+  d.textContent = todayDueCount;
+  const date = today();
+  a.textContent = `${date.slice(8, 10)}/${date.slice(5, 7)}`;
+
+  if (yesterdayDueCount === null) {
+    delta.textContent = '—';
+    return;
+  }
+
+  const diff = todayDueCount - yesterdayDueCount;
+  delta.textContent = diff > 0 ? `+${diff}` : String(diff);
+}
+function checkDailyRollover(){ if(dailyState.date!==today()){dailyState={date:today(),checkedKeys:[]};saveDailyState();yesterdayDueCount=null;todayDueCount=0;takeVocabulary();} }
+
+/* ============================================================
    IMPORT JSON
 ============================================================ */
 function importJSON() {
@@ -529,121 +1632,480 @@ function importJSON() {
   reader.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
-      if (Array.isArray(data)) {
-        const tableObj = data.find(item => item.type === "table" && item.name === "words");
-        if (tableObj && Array.isArray(tableObj.data)) { saveWords(tableObj.data); return; }
-        if (data.length > 0 && data[0].word !== undefined) { saveWords(data); return; }
-      }
-      alert("Không nhận dạng được định dạng file JSON!");
-    } catch { alert("JSON lỗi!"); }
+      saveWords(data);
+    } catch (err) {
+      console.error(err);
+      alert("JSON lỗi hoặc không đọc được!");
+    }
   };
   reader.readAsText(file);
 }
 
-/* ============================================================
-   SAVE WORDS
-============================================================ */
-function saveWords(words) {
-  exportJSON();
-  clearAllWords();
-
-  const tx    = db.transaction("words", "readwrite");
-  const store = tx.objectStore("words");
-  let countUpdate = 0, countInsert = 0;
-  const todayDate = today();
-
-  words.forEach(w => {
-    if (w.host !== undefined && w.host !== "Long") return;
-
-    const key = `${w.word}|${w.type}|${w.mean}`;
-
-    store.get(key).onsuccess = e => {
-      const existing = e.target.result;
-
-      if (existing) {
-        existing.sum_point_reading = Math.round(Number(w.sum_point_reading || existing.sum_point_reading || 0) * 100) / 100;
-        existing.next_reading_time = w.next_reading_time || existing.next_reading_time || todayDate;
-        existing.created_date      = existing.created_date || w.created_date || todayDate;
-        existing.correct_count     = existing.correct_count !== undefined ? existing.correct_count : Number(w.correct_count || 0);
-        existing.wrong_count       = existing.wrong_count   !== undefined ? existing.wrong_count   : Number(w.wrong_count   || 0);
-        existing.example           = existing.example       !== undefined ? existing.example       : (w.example || "");
-        store.put(existing);
-        countUpdate++;
-      } else {
-        store.add({
-          key,
-          word:              w.word,
-          type:              w.type,
-          mean:              w.mean,
-          example:           w.example || "",
-          sum_point_reading: Math.round(Number(w.sum_point_reading || 0) * 100) / 100,
-          next_reading_time: w.next_reading_time || todayDate,
-          created_date:      w.created_date      || todayDate,
-          correct_count:     Number(w.correct_count || 0),
-          wrong_count:       Number(w.wrong_count   || 0)
-        });
-        countInsert++;
+function normalizeAntiOscillationState(raw, validMemberIds = [], idByKey = null) {
+  const valid = new Set(validMemberIds);
+  const source = raw && typeof raw === "object" ? raw : {};
+  let round = null;
+  if (source.balanceRound && typeof source.balanceRound === "object") {
+    const r = source.balanceRound;
+    const memberIds = [...new Set(
+      Array.isArray(r.memberKeys) && idByKey
+        ? r.memberKeys.map(key => idByKey.get(key)).filter(id => valid.has(id))
+        : (Array.isArray(r.memberIds) ? r.memberIds.filter(id => valid.has(id)) : [])
+    )];
+    const pendingIds = [...new Set(
+      Array.isArray(r.pendingKeys) && idByKey
+        ? r.pendingKeys.map(key => idByKey.get(key)).filter(id => memberIds.includes(id))
+        : (Array.isArray(r.pendingIds) ? r.pendingIds.filter(id => memberIds.includes(id)) : [])
+    )];
+    const results = {};
+    if (Array.isArray(r.resultKeys) && idByKey) {
+      for (const entry of r.resultKeys) {
+        const id = idByKey.get(entry?.key);
+        const status = entry?.status;
+        if (id && memberIds.includes(id) && (status === 0 || status === 1)) results[id] = status;
       }
-    };
-  });
-
-  tx.oncomplete = () => {
-    document.getElementById("import-result").innerText =
-      `Cập nhật ${countUpdate} từ, thêm mới ${countInsert} từ thành công!`;
+    } else if (r.results && typeof r.results === "object") {
+      for (const [id, status] of Object.entries(r.results)) {
+        if (memberIds.includes(id) && (status === 0 || status === 1)) results[id] = status;
+      }
+    }
+    if (memberIds.length >= 2) {
+      // Keep a round with zero pending members until saveVocabulary completes it.
+      // Otherwise the final result is discarded before equalization can run.
+      round = {
+        id: typeof r.id === "string" ? r.id : makeId("balance"),
+        targetDate: /^\d{4}-\d{2}-\d{2}$/.test(String(r.targetDate || "")) ? r.targetDate : today(),
+        memberIds,
+        pendingIds,
+        results,
+        status: "pending",
+        createdAt: r.createdAt || new Date().toISOString(),
+        triggerSwitchCount: Math.max(0, Number(r.triggerSwitchCount) || 0)
+      };
+    }
+  }
+  const lastLeaderId = source.lastLeaderKey && idByKey && idByKey.has(source.lastLeaderKey)
+    ? idByKey.get(source.lastLeaderKey)
+    : (valid.has(source.lastLeaderId) ? source.lastLeaderId : null);
+  const lastOutcome = source.lastBalanceOutcome && typeof source.lastBalanceOutcome === "object"
+    ? source.lastBalanceOutcome : null;
+  return {
+    lastLeaderId,
+    leaderSwitchCount: Math.max(0, Math.floor(Number(source.leaderSwitchCount) || 0)),
+    balanceRound: round,
+    lastBalanceOutcome: lastOutcome
   };
-  tx.onerror = e => { console.error(e.target.error); alert("Lỗi khi lưu vào IndexedDB!"); };
 }
 
+function normalizeWordRecord(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  if (raw.host !== undefined && raw.host !== "Long") return null;
+  const word = String(raw.word ?? "").trim();
+  const type = String(raw.type ?? "").trim();
+  const mean = String(raw.mean ?? "").trim();
+  if (!word || !type || !mean) return null;
+  const key = String(raw.key || `${word}|${type}|${mean}`);
+  const validId = typeof raw.id === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(raw.id);
+  return {
+    ...raw,
+    id: validId ? raw.id : makeId("sense"),
+    key,
+    word,
+    type,
+    mean,
+    phonetic: String(raw.phonetic || ""),
+    example: String(raw.example || ""),
+    sum_point_reading: Math.round((Number(raw.sum_point_reading) || 0) * 100) / 100,
+    next_reading_time: /^\d{4}-\d{2}-\d{2}$/.test(String(raw.next_reading_time || "")) ? raw.next_reading_time : today(),
+    created_date: /^\d{4}-\d{2}-\d{2}$/.test(String(raw.created_date || "")) ? raw.created_date : today(),
+    correct_count: Math.max(0, Number(raw.correct_count) || 0),
+    wrong_count: Math.max(0, Number(raw.wrong_count) || 0)
+  };
+}
+
+function parseImportPayload(data) {
+  let sourceWords = [];
+  let sourceGroups = [];
+  let sourceSyncReviews = [];
+  let importedSettings = null;
+  let legacy = false;
+
+  if (Array.isArray(data)) {
+    const tableObj = data.find(item => item && item.type === "table" && item.name === "words" && Array.isArray(item.data));
+    sourceWords = tableObj ? tableObj.data : data;
+    legacy = true;
+  } else if (data && typeof data === "object" && Array.isArray(data.words)) {
+    sourceWords = data.words;
+    sourceGroups = Array.isArray(data.learningGroups) ? data.learningGroups : (Array.isArray(data.groups) ? data.groups : []);
+    sourceSyncReviews = Array.isArray(data.syncReviews) ? data.syncReviews : [];
+    if (data.settings && typeof data.settings === "object") importedSettings = mergeSettings(data.settings);
+  } else {
+    throw new Error("Không nhận dạng được định dạng JSON. Cần mảng từ vựng cũ hoặc gói dữ liệu có trường words.");
+  }
+
+  const wordsList = sourceWords.map(normalizeWordRecord).filter(Boolean);
+  if (!wordsList.length) throw new Error("Không tìm thấy bản ghi từ vựng hợp lệ.");
+
+  const idSet = new Set();
+  const keySet = new Set();
+  for (const w of wordsList) {
+    if (idSet.has(w.id)) w.id = makeId("sense");
+    idSet.add(w.id);
+    if (keySet.has(w.key)) throw new Error(`Trùng khóa từ vựng: ${w.key}`);
+    keySet.add(w.key);
+  }
+  const idByKey = new Map(wordsList.map(w => [w.key, w.id]));
+
+  const groups = [];
+  const groupIdSet = new Set();
+  for (const raw of sourceGroups) {
+    if (!raw || typeof raw !== "object") continue;
+    const relationType = RELATION_TYPES.includes(raw.relationType) ? raw.relationType : "custom";
+    // Prefer key references when present: keys identify the exact senses if IDs were regenerated.
+    let members = Array.isArray(raw.memberKeys)
+      ? raw.memberKeys.map(key => idByKey.get(key)).filter(Boolean)
+      : (Array.isArray(raw.memberSenseIds) ? raw.memberSenseIds.filter(id => idSet.has(id)) : []);
+    members = [...new Set(members)];
+    if (members.length < 2) continue;
+    let safeGroupId = typeof raw.id === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(raw.id) ? raw.id : makeId("group");
+    if (groupIdSet.has(safeGroupId)) safeGroupId = makeId("group");
+    groupIdSet.add(safeGroupId);
+    groups.push({
+      id: safeGroupId,
+      name: String(raw.name || "Nhóm liên kết").trim() || "Nhóm liên kết",
+      relationType,
+      memberSenseIds: members,
+      autoGenerated: relationType === "same_form",
+      normalizedWord: relationType === "same_form" ? normalizeWord(raw.normalizedWord || (wordsList.find(w => members.includes(w.id))?.word) || raw.name || "") : "",
+      settingsOverride: raw.settingsOverride && typeof raw.settingsOverride === "object" ? raw.settingsOverride : {},
+      antiOscillation: normalizeAntiOscillationState(raw.antiOscillation, members, idByKey),
+      createdAt: raw.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    });
+  }
+
+  const validGroupIds = new Set(groups.map(g => g.id));
+  const syncReviews = [];
+  const syncIdSet = new Set();
+  for (const raw of sourceSyncReviews) {
+    if (!raw || typeof raw !== "object") continue;
+    // Prefer stable keys when present so duplicate/regenerated IDs cannot attach a session to the wrong sense.
+    let memberIds = Array.isArray(raw.memberKeys)
+      ? raw.memberKeys.map(key => idByKey.get(key)).filter(Boolean)
+      : (Array.isArray(raw.memberIds) ? raw.memberIds.filter(id => idSet.has(id)) : []);
+    memberIds = [...new Set(memberIds)];
+    let pendingIds = Array.isArray(raw.pendingKeys)
+      ? raw.pendingKeys.map(key => idByKey.get(key)).filter(id => memberIds.includes(id))
+      : (Array.isArray(raw.pendingIds) ? raw.pendingIds.filter(id => memberIds.includes(id)) : []);
+    pendingIds = [...new Set(pendingIds)];
+    if (memberIds.length < 2) continue;
+    let syncId = typeof raw.id === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(raw.id) ? raw.id : makeId("sync");
+    if (syncIdSet.has(syncId)) syncId = makeId("sync");
+    syncIdSet.add(syncId);
+    const groupId = validGroupIds.has(String(raw.groupId || "")) ? String(raw.groupId) : "";
+    if (!groupId) continue;
+    syncReviews.push({
+      id: syncId,
+      groupId,
+      targetDate: /^\d{4}-\d{2}-\d{2}$/.test(String(raw.targetDate || "")) ? raw.targetDate : today(),
+      memberIds,
+      pendingIds,
+      status: pendingIds.length ? "pending" : "completed",
+      createdAt: raw.createdAt || new Date().toISOString(),
+      completedAt: pendingIds.length ? null : (raw.completedAt || new Date().toISOString())
+    });
+  }
+
+  return { words: wordsList, groups, syncReviews, settings: importedSettings, legacy };
+}
+function saveWords(data) {
+  let parsed;
+  try {
+    parsed = parseImportPayload(data);
+  } catch (err) {
+    alert(err.message || "Không đọc được dữ liệu!");
+    return;
+  }
+  const settingsNote = parsed.settings ? " Cài đặt trong gói JSON cũng sẽ được khôi phục." : " Cài đặt hiện tại sẽ được giữ nguyên.";
+  const message = parsed.legacy
+    ? `Thay thế toàn bộ dữ liệu trong ${DB_NAME} bằng ${parsed.words.length} mục từ/nghĩa? Các nhóm liên kết và phiên đồng bộ hiện tại sẽ bị xóa vì JSON cũ không chứa chúng. Hãy xuất JSON dự phòng trước khi tiếp tục.${settingsNote}`
+    : `Thay thế toàn bộ dữ liệu trong ${DB_NAME} bằng ${parsed.words.length} mục từ/nghĩa và ${parsed.groups.length} nhóm liên kết? Hãy xuất JSON dự phòng trước khi tiếp tục.${settingsNote}`;
+  if (!confirm(message)) return;
+
+  const tx = db.transaction(["words", "learning_groups", "sync_reviews"], "readwrite");
+  const wordStore = tx.objectStore("words");
+  const groupStore = tx.objectStore("learning_groups");
+  const syncStore = tx.objectStore("sync_reviews");
+  wordStore.clear(); groupStore.clear(); syncStore.clear();
+  parsed.words.forEach(w => wordStore.put(w));
+  parsed.groups.forEach(g => groupStore.put(g));
+  parsed.syncReviews.forEach(r => syncStore.put(r));
+
+  tx.oncomplete = () => {
+    resetDailyProgressForReplacement();
+    if (parsed.settings) {
+      cfg = mergeSettings(parsed.settings);
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg));
+      fillSettingsForm();
+    }
+    refreshAutoSameFormGroups(() => {
+      const note = parsed.legacy
+        ? `Đã nhập ${parsed.words.length} mục từ/nghĩa theo định dạng cũ. Nhóm cùng cách viết đã được quét lại; nhóm thủ công cần gói JSON mới.`
+        : `Đã nhập ${parsed.words.length} mục từ/nghĩa, ${parsed.groups.length} nhóm và ${parsed.syncReviews.length} phiên đồng bộ.`;
+      document.getElementById("import-result").innerText = note;
+      takeVocabulary();
+      if (debugVisible) debugShowAll();
+      if (document.getElementById("groupsOverlay").classList.contains("open")) renderGroupManager();
+    });
+  };
+  tx.onerror = e => { console.error(e.target.error); alert("Không thể nhập dữ liệu. Database chưa được xác nhận cập nhật thành công!"); };
+}
 /* ============================================================
    EXPORT JSON
 ============================================================ */
 function exportJSON() {
-  const tx = db.transaction("words", "readonly");
-  tx.objectStore("words").getAll().onsuccess = e => {
-    const all = e.target.result;
-    if (!all?.length) return alert("Không có dữ liệu để xuất!");
-
-    const data = all.map(w => ({
-      word:              w.word,
-      type:              w.type,
-      mean:              w.mean,
-      example:           w.example || "",
-      sum_point_reading: w.sum_point_reading,
-      next_reading_time: w.next_reading_time,
-      created_date:      w.created_date  || today(),
-      correct_count:     w.correct_count || 0,
-      wrong_count:       w.wrong_count   || 0
-    }));
-
-    const a    = document.createElement("a");
-    a.href     = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-    a.download = `words_${today()}.json`;
+  const tx = db.transaction(["words", "learning_groups", "sync_reviews"], "readonly");
+  const wordReq = tx.objectStore("words").getAll();
+  const groupReq = tx.objectStore("learning_groups").getAll();
+  const syncReq = tx.objectStore("sync_reviews").getAll();
+  let wordsData = [], groupsData = [], syncData = [];
+  wordReq.onsuccess = e => { wordsData = e.target.result || []; };
+  groupReq.onsuccess = e => { groupsData = e.target.result || []; };
+  syncReq.onsuccess = e => { syncData = e.target.result || []; };
+  tx.oncomplete = () => {
+    if (!wordsData.length && !groupsData.length) return alert("Không có dữ liệu để xuất!");
+    const wordById = new Map(wordsData.map(w => [w.id, w]));
+    const readableGroups = groupsData.map(g => {
+      const anti = g.antiOscillation || {};
+      const round = anti.balanceRound;
+      return {
+        ...g,
+        memberKeys: (g.memberSenseIds || []).map(id => wordById.get(id)?.key).filter(Boolean),
+        memberLabels: (g.memberSenseIds || []).map(id => {
+          const w = wordById.get(id);
+          return w ? `${w.word} (${w.type}): ${w.mean}` : null;
+        }).filter(Boolean),
+        antiOscillation: {
+          ...anti,
+          lastLeaderKey: wordById.get(anti.lastLeaderId)?.key || null,
+          balanceRound: round ? {
+            ...round,
+            memberKeys: (round.memberIds || []).map(id => wordById.get(id)?.key).filter(Boolean),
+            pendingKeys: (round.pendingIds || []).map(id => wordById.get(id)?.key).filter(Boolean),
+            resultKeys: Object.entries(round.results || {}).map(([id, status]) => ({
+              key: wordById.get(id)?.key,
+              status
+            })).filter(x => x.key)
+          } : null
+        }
+      };
+    });
+    const bundle = {
+      formatVersion: 5,
+      app: "Vocabulary",
+      exportedAt: new Date().toISOString(),
+      database: DB_NAME,
+      settings: mergeSettings(cfg),
+      words: wordsData,
+      learningGroups: readableGroups,
+      syncReviews: syncData.map(r => ({
+        ...r,
+        memberKeys: (r.memberIds || []).map(id => wordById.get(id)?.key).filter(Boolean),
+        pendingKeys: (r.pendingIds || []).map(id => wordById.get(id)?.key).filter(Boolean)
+      }))
+    };
+    const blobUrl = URL.createObjectURL(new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = `vocabulary_v5_2_${today()}.json`;
     a.click();
-    URL.revokeObjectURL(a.href);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
   };
+  tx.onerror = e => { console.error(e.target.error); alert("Không thể xuất JSON!"); };
 }
-
 /* ============================================================
-   LOAD DANH SÁCH HỌC HÔM NAY
+   V5 — NHÓM DANH SÁCH KIỂM TRA THEO CÁC NHÓM LIÊN KẾT
+   - Chỉ lấy các nghĩa đã đến hạn/quá hạn.
+   - Thành viên của cùng nhóm được đặt liền nhau.
+   - Random chỉ xáo trộn các nhóm, không xáo trộn bên trong nhóm.
+   - Metadata hiển thị được lưu ngoài bản ghi word để không ghi vào DB.
 ============================================================ */
 let words = [], count = -1, endCount = 0;
+let studyMetaById = new Map();
+let studyBlockCount = 0;
+
+const GROUP_PRIORITY = { same_form: 3, word_family: 2, synonym: 1, custom: 0 };
+const getWordScore = w => Number.isFinite(Number(w?.sum_point_reading)) ? Number(w.sum_point_reading) : 0;
+const fisherYates = list => {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+};
+
+function buildGroupedStudyQueue(allWords, allGroups, studyOrder, allSyncReviews = []) {
+  const todayDate = today();
+  const activeReviewById = new Map();
+  const activeReviewDateById = new Map();
+  const activeBalanceById = new Map();
+  const activeBalanceDateById = new Map();
+  (allSyncReviews || []).filter(r => r.status === "pending")
+    .forEach(r => (r.pendingIds || []).forEach(id => {
+      if (!activeReviewById.has(id)) {
+        activeReviewById.set(id, r.id);
+        activeReviewDateById.set(id, String(r.targetDate || todayDate));
+      }
+    }));
+
+  const wordsById = new Map(allWords.map(w => [w.id, w]));
+  const sortedGroupsForBalance = (allGroups || []).slice().sort((a, b) =>
+    (GROUP_PRIORITY[b.relationType] ?? -1) - (GROUP_PRIORITY[a.relationType] ?? -1) ||
+    String(a.id).localeCompare(String(b.id))
+  );
+  for (const group of sortedGroupsForBalance) {
+    const round = group.antiOscillation?.balanceRound;
+    if (!round || round.status !== "pending") continue;
+    const targetDate = String(round.targetDate || todayDate);
+    for (const id of (round.pendingIds || [])) {
+      if (activeReviewById.has(id) || activeBalanceById.has(id)) continue;
+      activeBalanceById.set(id, { groupId: group.id, roundId: round.id, targetDate });
+      activeBalanceDateById.set(id, targetDate);
+    }
+  }
+
+  const dueWords = allWords.filter(w => {
+    if (activeReviewDateById.has(w.id)) return activeReviewDateById.get(w.id) <= todayDate;
+    if (activeBalanceDateById.has(w.id)) return activeBalanceDateById.get(w.id) <= todayDate;
+    return String(w.next_reading_time || "") <= todayDate;
+  });
+  const dueById = new Map(dueWords.map(w => [w.id, w]));
+  const membershipGroups = new Map();
+
+  (allGroups || []).forEach(group => {
+    const members = (group.memberSenseIds || []).filter(id => dueById.has(id));
+    if (!members.length) return;
+    members.forEach(id => {
+      if (!membershipGroups.has(id)) membershipGroups.set(id, []);
+      membershipGroups.get(id).push(group);
+    });
+  });
+
+  // Ưu tiên nhóm mạnh hơn; khi bằng loại, ưu tiên nhóm có nhiều thành viên đến hạn.
+  const candidates = (allGroups || []).map(group => {
+    const dueIds = (group.memberSenseIds || []).filter(id => dueById.has(id));
+    return { group, dueIds };
+  }).filter(x => x.dueIds.length >= 2).sort((a, b) => {
+    const pa = GROUP_PRIORITY[a.group.relationType] ?? -1;
+    const pb = GROUP_PRIORITY[b.group.relationType] ?? -1;
+    return pb - pa || b.dueIds.length - a.dueIds.length ||
+      String(a.group.name || "").localeCompare(String(b.group.name || "")) ||
+      String(a.group.id).localeCompare(String(b.group.id));
+  });
+
+  const assigned = new Set();
+  const blocks = [];
+  for (const candidate of candidates) {
+    const members = candidate.dueIds
+      .filter(id => !assigned.has(id))
+      .map(id => dueById.get(id))
+      .filter(Boolean)
+      .sort((a, b) => getWordScore(a) - getWordScore(b) || String(a.key).localeCompare(String(b.key)));
+    if (members.length < 2) continue;
+    members.forEach(w => assigned.add(w.id));
+    blocks.push({ group: candidate.group, items: members });
+  }
+
+  // Mỗi nghĩa chưa được gán vào nhóm nào trở thành một block đơn.
+  dueWords.filter(w => !assigned.has(w.id)).forEach(w => blocks.push({ group: null, items: [w] }));
+
+  if (studyOrder === "random") {
+    fisherYates(blocks);
+  } else {
+    blocks.sort((a, b) => {
+      const scoreA = Math.min(...a.items.map(getWordScore));
+      const scoreB = Math.min(...b.items.map(getWordScore));
+      const wordA = normalizeWord(a.items[0]?.word);
+      const wordB = normalizeWord(b.items[0]?.word);
+      return scoreA - scoreB || wordA.localeCompare(wordB) ||
+        String(a.group?.name || "").localeCompare(String(b.group?.name || ""));
+    });
+  }
+
+  const meta = new Map();
+  const queue = [];
+  blocks.forEach(block => {
+    const group = block.group;
+    block.items.forEach((w, index) => {
+      const related = (membershipGroups.get(w.id) || []).slice().sort((a, b) =>
+        (GROUP_PRIORITY[b.relationType] ?? -1) - (GROUP_PRIORITY[a.relationType] ?? -1) ||
+        String(a.name || "").localeCompare(String(b.name || ""))
+      );
+      const autoSameForm = related.some(g => g.relationType === "same_form");
+      const displayGroup = group || related[0] || null;
+      meta.set(w.id, {
+        groupId: group?.id || displayGroup?.id || null,
+        groupName: group?.name || displayGroup?.name || "",
+        relationType: group?.relationType || displayGroup?.relationType || null,
+        groupSize: group ? block.items.length : 1,
+        groupPosition: group ? index + 1 : 1,
+        dueMemberCount: displayGroup
+          ? (displayGroup.memberSenseIds || []).filter(id => dueById.has(id)).length
+          : 0,
+        autoSameForm,
+        groupIsStudyBlock: !!group,
+        syncReviewId: activeReviewById.get(w.id) || null,
+        neutralSyncReview: activeReviewById.has(w.id),
+        balanceGroupId: activeBalanceById.get(w.id)?.groupId || null,
+        balanceRoundId: activeBalanceById.get(w.id)?.roundId || null,
+        balanceRound: activeBalanceById.has(w.id)
+      });
+      queue.push(w);
+    });
+  });
+
+  return { words: queue, meta, blockCount: blocks.filter(b => b.items.length > 1).length };
+}
 
 function takeVocabulary() {
+  readDailyState();
+  readDueSnapshot();
   showLearnBtns(true);
-  getStore("readonly").getAll().onsuccess = e => {
-    const todayDate = today();
-    words = e.target.result.filter(w => todayDate >= w.next_reading_time);
-    words.sort((a, b) => a.sum_point_reading - b.sum_point_reading);
+
+  const tx = db.transaction(["words", "learning_groups", "sync_reviews"], "readonly");
+  const wordsReq = tx.objectStore("words").getAll();
+  const groupsReq = tx.objectStore("learning_groups").getAll();
+  const syncReq = tx.objectStore("sync_reviews").getAll();
+  let allWords = [], allGroups = [], allSyncReviews = [];
+  wordsReq.onsuccess = e => { allWords = e.target.result || []; };
+  groupsReq.onsuccess = e => { allGroups = e.target.result || []; };
+  syncReq.onsuccess = e => { allSyncReviews = e.target.result || []; };
+  tx.oncomplete = () => {
+    const built = buildGroupedStudyQueue(allWords, allGroups, cfg.studyOrder, allSyncReviews);
+    words = built.words;
+    studyMetaById = built.meta;
+    studyBlockCount = built.blockCount;
     words.forEach(w => { w.Nx_points = 0; w.status = -1; });
     endCount = words.length;
-    count    = -1;
+    count = -1;
     setWordCountBadge(endCount);
+    ensureTodayDueSnapshot(endCount);
+
     if (words.length === 0) {
+      setEl("studyGroupMeta", `<span class="study-meta-placeholder">&nbsp;</span>`);
+      setEl("studyStatusMeta", "");
       setEl("word", "Hôm nay không có bài.");
+      setEl("answer", "");
       showLearnBtns(false);
+      renderAchievement();
       return;
     }
     nextWord();
+    renderAchievement();
+  };
+  tx.onerror = e => {
+    console.error(e.target.error);
+    alert("Không thể tải danh sách từ và nhóm liên kết!");
   };
 }
 
@@ -667,23 +2129,52 @@ function backWord() {
 }
 
 /* ============================================================
-   HIỂN THỊ TỪ
+   V5 — HIỂN THỊ TỪ, NHÃN NHÓM VÀ GỢI Ý TỰ ĐỘNG
 ============================================================ */
 let revealStep = 0;
 
+function getCurrentStudyMeta() {
+  const w = words[count];
+  return w?.id ? (studyMetaById.get(w.id) || null) : null;
+}
+
+function renderWordPrompt(w, includePhonetic = false) {
+  const meta = getCurrentStudyMeta();
+  const color = w.status === 1 ? "green" : w.status === 0 ? "red" : "var(--fg)";
+  const showAutoExample = !!(cfg.autoShowSameFormExample && meta?.autoSameForm);
+  const shownGroupName = meta?.relationType === "same_form" ? w.word : meta?.groupName;
+  const groupHint = shownGroupName
+    ? `<div class="study-group-hint">${escapeHtml(RELATION_LABELS[meta.relationType] || "Nhóm liên kết")} · ${escapeHtml(shownGroupName)}${meta.groupIsStudyBlock ? ` · ${meta.groupPosition}/${meta.groupSize}` : (meta.dueMemberCount ? ` · ${meta.dueMemberCount} nghĩa đến hạn` : "")}</div>`
+    : `<span class="study-meta-placeholder">&nbsp;</span>`;
+  const neutralHint = meta?.neutralSyncReview
+    ? `<div class="neutral-review-note">KIỂM TRA TRUNG HÒA · Đúng giữ điểm; sai vẫn bị trừ</div>`
+    : "";
+  const balanceHint = meta?.balanceRound
+    ? `<div class="balance-review-note">LƯỢT CÂN BẰNG · Nếu tất cả đúng, nhóm có thể đồng bộ điểm</div>`
+    : "";
+  const phonetic = includePhonetic ? String(w.phonetic || "").trim() : "";
+  const autoExample = showAutoExample
+    ? `<div class="auto-example"><div class="auto-example-label">GỢI Ý TỰ ĐỘNG</div>${w.example ? escapeHtml(w.example) : `<span style="opacity:.55">(Chưa có ví dụ cho nghĩa này)</span>`}</div>`
+    : `<button id="suggest-btn" type="button" onclick="showSuggest()">💡 Suggest</button><div id="suggest-box"></div>`;
+
+  setEl("studyGroupMeta", groupHint);
+  setEl("studyStatusMeta", `${neutralHint}${balanceHint}`);
+  setEl("word", `
+    <div id="suggest-slot">${autoExample}</div>
+    <div id="word-row">
+      <div class="word-main">
+        <div id="sentence" style="color:${color}">${escapeHtml(w.word)}</div>
+        ${phonetic ? `<div class="phonetic">${escapeHtml(phonetic)}</div>` : ""}
+      </div>
+      <button type="button" onclick="revealAnswer()">Answer</button>
+    </div>
+  `);
+}
+
 function showWord() {
   revealStep = 0;
-  const w     = words[count];
-  const color = w.status === 1 ? "green" : w.status === 0 ? "red" : "var(--fg)";
-
-  setEl("word", `
-    <button id="suggest-btn" onclick="showSuggest()">💡 Suggest</button>
-    <div id="word-row">
-      <div id="sentence" style="color:${color}">${w.word}</div>
-      <button onclick="revealAnswer()">Answer</button>
-    </div>
-    <div id="suggest-box"></div>
-  `);
+  const w = words[count];
+  renderWordPrompt(w, false);
 
   if (w.status === -1) {
     w.Nx_points = 0;
@@ -695,37 +2186,36 @@ function showWord() {
 
 /* ---- Suggest: hiện example dưới từ ---- */
 function showSuggest() {
-  const w   = words[count];
-  const ex  = w.example || "";
+  const w = words[count];
   const box = document.getElementById("suggest-box");
   if (!box) return;
-  box.innerHTML = ex
-    ? ex
+  box.innerHTML = w.example
+    ? escapeHtml(w.example)
     : `<span style="opacity:0.45">(Không có ví dụ)</span>`;
 }
 
 function revealAnswer() {
-  const w   = words[count];
+  const w = words[count];
   const box = document.getElementById("answer");
   if (revealStep === 0) {
-    box.innerHTML = `<div style="font-size:24px">(${w.type})</div>`;
+    renderWordPrompt(w, true);
     revealStep = 1;
     return;
   }
   if (revealStep === 1) {
-    showFullCard();
+    box.innerHTML = `<div class="answer-step answer-type">(${escapeHtml(w.type)})</div>`;
     revealStep = 2;
     return;
   }
-  box.innerHTML = w.status === -1 ? `<button onclick="markNx()">x N_point</button>` : "";
-  revealStep = 0;
+  showFullCard();
+  revealStep = 3;
 }
 
 function showFullCard() {
   const w = words[count];
   setEl("answer", `
     <div style="font-size:24px; margin-bottom:12px">
-      <b>${w.word}</b> (${w.type}): ${w.mean}
+      <b>${escapeHtml(w.word)}</b> (${escapeHtml(w.type)}): ${escapeHtml(w.mean)}
     </div>
     <div class="btn-row">
       <button onclick="mark(0)">❌ Forget</button>
@@ -739,6 +2229,7 @@ function markNx() { words[count].Nx_points = 1; setEl("answer", ""); }
 function mark(status) {
   words[count].status = status;
   revealStep = 0;
+  markDailyChecked(words[count]);
   const s = document.querySelector("#word-row #sentence");
   if (s) s.style.color = status === 1 ? "green" : "red";
   if (status === 1) nextWord();
@@ -763,86 +2254,853 @@ function finish() {
 /* ============================================================
    LƯU KẾT QUẢ
 ============================================================ */
+function roundScore(value) {
+  const factor = 10 ** (Number(cfg.scoreDecimals) || 2);
+  return Math.round((Number(value) + Number.EPSILON) * factor) / factor;
+}
+
+function dateOrdinal(dateString) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateString || ""));
+  if (!m) return dateOrdinal(today());
+  return Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000);
+}
+
+function ordinalToDate(ordinal) {
+  return new Date(Number(ordinal) * 86400000).toISOString().slice(0, 10);
+}
+
+function addDaysISO(dateString, days) {
+  return ordinalToDate(dateOrdinal(dateString) + Math.round(Number(days) || 0));
+}
+
+function daysBetweenISO(fromDate, toDate) {
+  return dateOrdinal(toDate) - dateOrdinal(fromDate);
+}
+
+function moveDateToward(candidateDate, anchorDate, rate) {
+  const delta = daysBetweenISO(candidateDate, anchorDate);
+  return addDaysISO(candidateDate, Math.round(delta * clampNumber(rate, 0, 1, 0)));
+}
+
+function resolveGroupRules(group) {
+  const type = RELATION_TYPES.includes(group?.relationType) ? group.relationType : "custom";
+  const base = cfg.relationRules[type] || cfg.relationRules.custom;
+  const over = group?.settingsOverride || {};
+  return {
+    catchUpRate: clampNumber(over.catchUpRate, 0, 1, base.catchUpRate),
+    scheduleCatchUpRate: clampNumber(over.scheduleCatchUpRate, 0, 1, base.scheduleCatchUpRate),
+    syncEqualScoreDates: over.syncEqualScoreDates === undefined ? cfg.syncEqualScoreDates : !!over.syncEqualScoreDates
+  };
+}
+
+function calculateNormalReviewResult(w, todayDate) {
+  const pointBefore = Number(w.sum_point_reading) || 0;
+  let point = pointBefore;
+  let nextDate;
+  const Nx = cfg.nx;
+  const bonusBase = cfg.bonus_base;
+  const bonusDiv = cfg.bonus_div;
+
+  if (w.status === 1) {
+    const bonus = bonusBase + Math.round((point / bonusDiv + Math.random()) * 100) / 100;
+    point += bonus;
+    if (w.Nx_points) {
+      point = point < cfg.nx_threshold
+        ? Math.round(point * Nx * 100) / 100
+        : point + Math.round((point / 6) * Nx * 100) / 100;
+    }
+    const diffDay = daysBetweenISO(w.next_reading_time, todayDate);
+    if (diffDay > 1) {
+      point += diffDay <= 60 ? diffDay : Math.round(diffDay / 2);
+    }
+    nextDate = addDaysISO(todayDate, Math.round(point));
+  } else {
+    if (point < 10) {
+      point = Math.round(point * (2 / 3) * 100) / 100 - bonusBase;
+      if (point < 0) point = 0;
+    } else {
+      point = Math.round(point * (3 / 4) * 100) / 100;
+    }
+    if (w.Nx_points) point = Math.round(point / Nx * 100) / 100;
+    nextDate = addDaysISO(todayDate, Math.round(point * 2 / 3));
+  }
+
+  return { point: roundScore(point), nextDate, pointBefore };
+}
+
+function calculateNeutralCorrectDate(score, todayDate) {
+  // Neutral correct: giữ điểm hiện tại, không bonus/Nx/quá hạn; lịch dựa trên điểm được giữ.
+  return addDaysISO(todayDate, Math.round(Number(score) || 0));
+}
+
 function saveVocabulary() {
   if (!words?.length) return alert("Không có dữ liệu để lưu.");
+  const processed = words.filter(w => w.status === 0 || w.status === 1);
+  if (!processed.length) return alert("Chưa có từ nào được đánh dấu Ok hoặc Forget.");
 
   const finishBox = document.getElementById("finish");
-  finishBox.innerHTML = `<b>Hoàn thành hôm nay:</b><br><br>`;
+  finishBox.innerHTML = `<b>Kết quả hôm nay:</b><br><br><div style="font-size:13px;color:var(--muted);margin-bottom:10px">V5.2: điểm, lịch ôn và trạng thái nhóm đã được rà soát theo kiểm thử mở rộng.</div>`;
+  const todayDate = today();
+  const tx = db.transaction(["words", "learning_groups", "sync_reviews"], "readwrite");
+  const wordStore = tx.objectStore("words");
+  const groupStore = tx.objectStore("learning_groups");
+  const syncStore = tx.objectStore("sync_reviews");
+  const wordReq = wordStore.getAll();
+  const groupReq = groupStore.getAll();
+  const syncReq = syncStore.getAll();
+  let allWords = [], allGroups = [], allSyncReviews = [];
+  let loaded = 0;
+  let prepared = false;
+  const fail = error => {
+    console.error(error);
+    alert("Không thể lưu kết quả V5.2. Dữ liệu chưa được xác nhận lưu thành công.");
+    tx.abort();
+  };
 
-  const tx    = db.transaction("words", "readwrite");
-  const store = tx.objectStore("words");
+  function prepareAndWrite() {
+    if (prepared || ++loaded < 3) return;
+    prepared = true;
+    try {
+      const allById = new Map(allWords.map(w => [w.id, { ...w }]));
+      const groupById = new Map(allGroups.map(g => [g.id, g]));
+      const processedById = new Map(processed.map(w => [w.id, w]));
+      const resultById = new Map();
+      const neutralById = new Map();
+      const reviewById = new Map();
 
-  const Nx          = cfg.nx;
-  const bonusBase   = cfg.bonus_base;
-  const bonusDiv    = cfg.bonus_div;
-  const nxThreshold = cfg.nx_threshold;
-
-  words.forEach(w => {
-    if (w.status !== 0 && w.status !== 1) return;
-
-    const pointBefore = Number(w.sum_point_reading);
-    let   point       = pointBefore;
-    let   newDate     = new Date(today());
-
-    if (w.status === 1) {
-      const bonus = bonusBase + Math.round((point / bonusDiv + Math.random()) * 100) / 100;
-      point += bonus;
-      if (w.Nx_points) {
-        point = point < nxThreshold
-          ? Math.round(point * Nx * 100) / 100
-          : point + Math.round((point / 6) * Nx * 100) / 100;
+      for (const review of allSyncReviews) {
+        if (review.status !== "pending") continue;
+        for (const id of (review.pendingIds || [])) {
+          if (!reviewById.has(id)) reviewById.set(id, review);
+        }
       }
-      const todayObj = new Date(today());
-      const nextObj  = new Date(w.next_reading_time);
-      const diffDay = Math.floor(
-        (todayObj - nextObj) / (1000 * 60 * 60 * 24)
-      );
-  
-      if (diffDay > 1) {
-        point += diffDay;
+
+      // Phase 1: calculate ordinary outcomes first; neutral correct answers keep their stored score.
+      for (const w of processed) {
+        const stored = allById.get(w.id) || w;
+        const meta = studyMetaById.get(w.id) || {};
+        const review = meta.syncReviewId ? allSyncReviews.find(r => r.id === meta.syncReviewId) : reviewById.get(w.id);
+        const isNeutral = !!(review && review.status === "pending" && (review.pendingIds || []).includes(w.id));
+        const normal = calculateNormalReviewResult({ ...stored, ...w }, todayDate);
+        const result = {
+          id: w.id,
+          key: w.key,
+          word: w.word,
+          type: w.type,
+          mean: w.mean,
+          status: w.status,
+          nxPoints: !!w.Nx_points,
+          pointBefore: Number(stored.sum_point_reading) || 0,
+          normalPoint: normal.point,
+          pointFinal: normal.point,
+          nextDate: normal.nextDate,
+          neutral: isNeutral,
+          syncReviewId: review?.id || null,
+          groupId: (isNeutral && review?.groupId) ? review.groupId : (meta.groupId || review?.groupId || null),
+          balanceGroupId: !isNeutral ? (meta.balanceGroupId || null) : null,
+          balanceRoundId: !isNeutral ? (meta.balanceRoundId || null) : null,
+          catchUpAdded: 0,
+          scheduleAdjusted: false
+        };
+        if (isNeutral && w.status === 1) {
+          result.pointFinal = roundScore(result.pointBefore);
+          result.nextDate = calculateNeutralCorrectDate(result.pointFinal, todayDate);
+        }
+        resultById.set(w.id, result);
+        if (isNeutral) neutralById.set(w.id, review);
       }
-      newDate.setDate(newDate.getDate() + Math.round(point));
-    } else {
-      if (point < 10) {
-        point = Math.round(point * (2 / 3) * 100) / 100 - bonusBase;
-        if (point < 0) point = 0;
-      } else {
-        point = Math.round(point * (3 / 4) * 100) / 100;
+
+      // Phase 2: create a single, immutable base-point snapshot per primary group.
+      const groupIdsInSession = new Set();
+      for (const result of resultById.values()) {
+        if (result.groupId) groupIdsInSession.add(result.groupId);
+        if (result.balanceGroupId) groupIdsInSession.add(result.balanceGroupId);
       }
-      if (w.Nx_points) point = Math.round(point / Nx * 100) / 100;
-      newDate.setDate(newDate.getDate() + Math.round(point * 2 / 3));
+      const groupAnchorScores = new Map();
+      for (const groupId of groupIdsInSession) {
+        const group = groupById.get(groupId);
+        if (!group) continue;
+        const scores = (group.memberSenseIds || []).map(id => {
+          const res = resultById.get(id);
+          const stored = allById.get(id);
+          return res ? res.pointFinal : (Number(stored?.sum_point_reading) || 0);
+        });
+        if (scores.length) groupAnchorScores.set(groupId, Math.max(...scores));
+      }
+
+      // Phase 3: catch-up points. No chaining: every item uses the same pre-catch-up group anchor.
+      if (cfg.catchUpEnabled) {
+        for (const result of resultById.values()) {
+          // A persisted balance-round group is authoritative for its member. A higher-priority
+          // display block from an overlapping group must not hijack that round's score anchor.
+          const scoringGroupId = result.balanceGroupId || result.groupId;
+          if (result.status !== 1 || result.neutral || !scoringGroupId) continue;
+          const group = groupById.get(scoringGroupId);
+          if (!group) continue;
+          const rules = resolveGroupRules(group);
+          const H = roundScore(groupAnchorScores.get(scoringGroupId) ?? result.normalPoint);
+          const P = roundScore(result.normalPoint);
+          const D = Math.max(0, roundScore(H - P));
+          const threshold = Math.max(cfg.snapGapMin, H * cfg.snapGapRatio);
+          if (D <= 0) {
+            result.pointFinal = P;
+          } else if (D <= threshold) {
+            result.pointFinal = H;
+            result.catchUpAdded = roundScore(H - P);
+          } else {
+            result.pointFinal = roundScore(P + rules.catchUpRate * D);
+            result.catchUpAdded = roundScore(result.pointFinal - P);
+          }
+        }
+      }
+
+      // Phase 4: recalculate candidate dates from final scores.
+      for (const result of resultById.values()) {
+        if (result.neutral && result.status === 1) {
+          result.nextDate = calculateNeutralCorrectDate(result.pointFinal, todayDate);
+        } else if (result.status === 1) {
+          result.nextDate = addDaysISO(todayDate, Math.round(result.pointFinal));
+        } else {
+          result.nextDate = addDaysISO(todayDate, Math.round(result.pointFinal * 2 / 3));
+        }
+      }
+
+      // Phase 5: schedule convergence for correct, normal reviews that remain below the anchor score.
+      if (cfg.scheduleCatchUpEnabled) {
+        for (const result of resultById.values()) {
+          // Keep schedule convergence aligned with the actual balance round, not another
+          // overlapping group that may merely own the display block in today's queue.
+          const scoringGroupId = result.balanceGroupId || result.groupId;
+          if (result.status !== 1 || result.neutral || !scoringGroupId) continue;
+          const group = groupById.get(scoringGroupId);
+          if (!group) continue;
+          const rules = resolveGroupRules(group);
+          const H = roundScore(groupAnchorScores.get(scoringGroupId) ?? result.pointFinal);
+          if (result.pointFinal >= H || rules.scheduleCatchUpRate <= 0) continue;
+
+          const anchorDates = (group.memberSenseIds || [])
+            .filter(id => {
+              const res = resultById.get(id);
+              const stored = allById.get(id);
+              const score = res ? res.pointFinal : (Number(stored?.sum_point_reading) || 0);
+              return roundScore(score) === H;
+            })
+            .map(id => resultById.get(id)?.nextDate || allById.get(id)?.next_reading_time)
+            .filter(Boolean)
+            .sort();
+          if (!anchorDates.length) continue;
+          const anchorDate = anchorDates[0];
+          const adjusted = moveDateToward(result.nextDate, anchorDate, rules.scheduleCatchUpRate);
+          if (adjusted !== result.nextDate) {
+            result.nextDate = adjusted;
+            result.scheduleAdjusted = true;
+          }
+        }
+      }
+
+      // Phase 6: update completed neutral sessions. Unanswered items remain pending.
+      const updatedSync = allSyncReviews.map(r => ({
+        ...r,
+        memberIds: [...(r.memberIds || [])],
+        pendingIds: [...(r.pendingIds || [])]
+      }));
+      const completedNeutralGroups = new Set();
+      const neutralProcessedIds = new Set();
+      for (const result of resultById.values()) {
+        if (result.neutral) neutralProcessedIds.add(result.id);
+        if (!result.neutral || !result.syncReviewId) continue;
+        const review = updatedSync.find(r => r.id === result.syncReviewId);
+        if (!review || review.status !== "pending") continue;
+        review.pendingIds = review.pendingIds.filter(id => id !== result.id);
+        review.updatedAt = new Date().toISOString();
+        if (!review.pendingIds.length) {
+          review.status = "completed";
+          review.completedAt = new Date().toISOString();
+          if (review.groupId) completedNeutralGroups.add(review.groupId);
+        }
+      }
+
+      // Phase 7: assemble updated word snapshots, including dates synchronized for untested members.
+      const updatedById = new Map(allWords.map(w => [w.id, { ...w }]));
+      for (const result of resultById.values()) {
+        const original = updatedById.get(result.id);
+        if (!original) continue;
+        original.sum_point_reading = roundScore(result.pointFinal);
+        original.next_reading_time = result.nextDate;
+        original.correct_count = (Number(original.correct_count) || 0) + (result.status === 1 ? 1 : 0);
+        original.wrong_count = (Number(original.wrong_count) || 0) + (result.status === 0 ? 1 : 0);
+        delete original.status;
+        delete original.Nx_points;
+      }
+
+      // Phase 8 (V5): update balance rounds, track leader switches, and optionally start a round.
+      const updatedGroups = new Map(allGroups.map(g => [g.id, { ...g }]));
+      const changedGroupIds = new Set();
+      const groupsCompletedBalanceRound = new Set();
+      const groupsStartedBalanceRound = new Set();
+      const balanceEvents = [];
+
+      const getGroupState = group => {
+        const state = normalizeAntiOscillationState(group.antiOscillation, group.memberSenseIds || []);
+        group.antiOscillation = state;
+        return state;
+      };
+      const getUniqueLeader = group => {
+        const memberIds = (group.memberSenseIds || []).filter(id => updatedById.has(id));
+        if (memberIds.length < 2) return null;
+        const scores = memberIds.map(id => roundScore(updatedById.get(id).sum_point_reading));
+        const high = Math.max(...scores);
+        const leaders = memberIds.filter(id => Math.abs(roundScore(updatedById.get(id).sum_point_reading) - high) < 0.000001);
+        return leaders.length === 1 ? leaders[0] : null; // Tie: do not count an arbitrary leader change.
+      };
+      const activeNeutralIds = new Set(updatedSync.filter(r => r.status === "pending")
+        .flatMap(r => r.pendingIds || []));
+      const activeBalanceIds = new Set();
+      for (const g of updatedGroups.values()) {
+        const br = g.antiOscillation?.balanceRound;
+        if (br?.status === "pending") (br.pendingIds || []).forEach(id => activeBalanceIds.add(id));
+      }
+
+      // A. Record outcomes for an existing balance round. A round spans natural review dates;
+      // no far-future member is pulled forward merely because it belongs to the group.
+      for (const result of resultById.values()) {
+        if (!result.balanceGroupId || !result.balanceRoundId || result.neutral) continue;
+        const group = updatedGroups.get(result.balanceGroupId);
+        if (!group) continue;
+        const state = getGroupState(group);
+        const round = state.balanceRound;
+        if (!round || round.id !== result.balanceRoundId || !round.pendingIds.includes(result.id)) continue;
+        round.results = { ...(round.results || {}), [result.id]: result.status };
+        round.pendingIds = round.pendingIds.filter(id => id !== result.id);
+        round.updatedAt = new Date().toISOString();
+        changedGroupIds.add(group.id);
+      }
+
+      // B. Complete rounds whose pending members have all been checked.
+      for (const group of updatedGroups.values()) {
+        const state = getGroupState(group);
+        const round = state.balanceRound;
+        if (!round || round.pendingIds.length) continue;
+        const allCorrect = round.memberIds.every(id => round.results?.[id] === 1);
+        let equalized = false;
+        let equalizedScore = null;
+        if (allCorrect && cfg.forceEqualizeAfterBalanceRound) {
+          const scores = round.memberIds.map(id => Number(updatedById.get(id)?.sum_point_reading));
+          const validScores = scores.filter(Number.isFinite);
+          if (validScores.length >= 2) {
+            equalizedScore = roundScore(Math.max(...validScores));
+            const candidateDates = round.memberIds.map(id => updatedById.get(id)?.next_reading_time).filter(Boolean).sort();
+            const commonDate = candidateDates[0] || todayDate;
+            for (const id of round.memberIds) {
+              const item = updatedById.get(id);
+              if (!item) continue;
+              item.sum_point_reading = equalizedScore;
+              item.next_reading_time = commonDate;
+            }
+            equalized = true;
+          }
+        }
+        state.lastBalanceOutcome = {
+          completedAt: new Date().toISOString(),
+          memberIds: [...round.memberIds],
+          results: { ...(round.results || {}) },
+          allCorrect,
+          equalized,
+          equalizedScore
+        };
+        state.balanceRound = null;
+        state.leaderSwitchCount = 0;
+        state.lastLeaderId = equalized ? null : getUniqueLeader(group);
+        groupsCompletedBalanceRound.add(group.id);
+        changedGroupIds.add(group.id);
+        balanceEvents.push({ groupId: group.id, type: equalized ? "completed_equalized" : (allCorrect ? "completed_without_equalize" : "completed_with_wrong"), score: equalizedScore });
+      }
+
+      // C. Track a unique leader only for the selected primary group. If the group is tied,
+      // retain the previous unique leader; this avoids false switches caused by tie ordering.
+      if (cfg.antiOscillationEnabled) {
+        for (const groupId of groupIdsInSession) {
+          const group = updatedGroups.get(groupId);
+          if (!group || (group.memberSenseIds || []).length < 2 || groupsCompletedBalanceRound.has(groupId)) continue;
+          const normalGroupResults = [...resultById.values()].filter(r =>
+            r.groupId === groupId && !r.neutral && !r.balanceRoundId
+          );
+          if (!normalGroupResults.length) continue;
+          const state = getGroupState(group);
+          if (state.balanceRound?.status === "pending") continue;
+
+          const validMemberIds = new Set(group.memberSenseIds || []);
+          if (state.lastLeaderId && !validMemberIds.has(state.lastLeaderId)) state.lastLeaderId = null;
+          const currentLeaderId = getUniqueLeader(group);
+          if (currentLeaderId) {
+            if (!state.lastLeaderId) {
+              state.lastLeaderId = currentLeaderId;
+            } else if (currentLeaderId !== state.lastLeaderId) {
+              state.leaderSwitchCount += 1;
+              state.lastLeaderId = currentLeaderId;
+            }
+          }
+          changedGroupIds.add(groupId);
+        }
+      }
+
+      // D. When the switch threshold is reached, start a persisted balance round for members
+      // whose next-review dates are already close enough. Do not pull distant reviews forward.
+      if (cfg.antiOscillationEnabled) {
+        for (const groupId of groupIdsInSession) {
+          const group = updatedGroups.get(groupId);
+          if (!group || (group.memberSenseIds || []).length < 2 || groupsCompletedBalanceRound.has(groupId)) continue;
+          const state = getGroupState(group);
+          if (state.balanceRound?.status === "pending" || state.leaderSwitchCount < cfg.leaderSwitchLimit) continue;
+
+          const validMembers = (group.memberSenseIds || []).filter(id => updatedById.has(id));
+          const dates = validMembers.map(id => updatedById.get(id).next_reading_time).filter(Boolean).sort();
+          if (dates.length < 2) continue;
+          const targetDate = dates[0];
+          const eligible = validMembers.filter(id => daysBetweenISO(targetDate, updatedById.get(id).next_reading_time) <= cfg.earlyReviewDays);
+          if (eligible.length < 2) continue;
+
+          const overlapsNeutral = eligible.some(id => activeNeutralIds.has(id) || neutralProcessedIds.has(id));
+          const overlapsBalance = eligible.some(id => activeBalanceIds.has(id));
+          if (overlapsNeutral || overlapsBalance) continue;
+
+          const round = {
+            id: makeId("balance"),
+            targetDate,
+            memberIds: [...eligible],
+            pendingIds: [...eligible],
+            results: {},
+            status: "pending",
+            createdAt: new Date().toISOString(),
+            triggerSwitchCount: state.leaderSwitchCount
+          };
+          state.balanceRound = round;
+          // A near-due member is brought to the earliest date only within earlyReviewDays.
+          eligible.forEach(id => {
+            updatedById.get(id).next_reading_time = targetDate;
+            activeBalanceIds.add(id);
+          });
+          groupsStartedBalanceRound.add(groupId);
+          changedGroupIds.add(groupId);
+          balanceEvents.push({ groupId, type: "started", count: eligible.length, targetDate });
+        }
+      }
+
+      // E. Phase 9: sync equal-score members to the earliest date, only within the configured date window.
+      // Skip groups in or just completing a balance round: that round itself is the verification.
+      const newSyncReviews = [];
+      if (cfg.syncEqualScoreDates) {
+        for (const groupId of groupIdsInSession) {
+          if (completedNeutralGroups.has(groupId)) continue; // Do not immediately create another neutral round.
+          const group = groupById.get(groupId);
+          if (!group) continue;
+          if (groupsStartedBalanceRound.has(groupId) || groupsCompletedBalanceRound.has(groupId) ||
+              updatedGroups.get(groupId)?.antiOscillation?.balanceRound?.status === "pending") continue;
+          const rules = resolveGroupRules(group);
+          if (!rules.syncEqualScoreDates) continue;
+          const members = (group.memberSenseIds || []).filter(id => updatedById.has(id));
+          const scoreBuckets = new Map();
+          for (const id of members) {
+            const score = roundScore(updatedById.get(id).sum_point_reading);
+            const scoreKey = score.toFixed(cfg.scoreDecimals);
+            if (!scoreBuckets.has(scoreKey)) scoreBuckets.set(scoreKey, []);
+            scoreBuckets.get(scoreKey).push(id);
+          }
+
+          for (const ids of scoreBuckets.values()) {
+            if (ids.length < 2) continue;
+            const minDate = ids.map(id => updatedById.get(id).next_reading_time).sort()[0];
+            const eligible = ids.filter(id => daysBetweenISO(minDate, updatedById.get(id).next_reading_time) <= cfg.earlyReviewDays);
+            if (eligible.length < 2) continue;
+            // A member already processed in a neutral round must not be pulled into another round in the same save.
+            if (eligible.some(id => neutralProcessedIds.has(id))) continue;
+
+            const currentBalancePendingIds = new Set();
+            for (const g of updatedGroups.values()) {
+              const br = g.antiOscillation?.balanceRound;
+              if (br?.status === "pending") (br.pendingIds || []).forEach(id => currentBalancePendingIds.add(id));
+            }
+            if (eligible.some(id => currentBalancePendingIds.has(id))) continue;
+            const hasPendingConflict = updatedSync.some(r => r.status === "pending" &&
+              (r.pendingIds || []).some(id => eligible.includes(id)));
+            if (hasPendingConflict) continue;
+
+            const wasPulledEarlier = eligible.some(id => updatedById.get(id).next_reading_time !== minDate);
+            if (!wasPulledEarlier) continue;
+
+            eligible.forEach(id => { updatedById.get(id).next_reading_time = minDate; });
+            if (cfg.neutralSyncReviewEnabled) {
+              const session = {
+                id: makeId("sync"),
+                groupId,
+                targetDate: minDate,
+                memberIds: [...eligible],
+                pendingIds: [...eligible],
+                status: "pending",
+                createdAt: new Date().toISOString()
+              };
+              updatedSync.push(session);
+              newSyncReviews.push(session);
+            }
+          }
+        }
+      }
+
+      // Phase 10: write modified word, group anti-oscillation state, and session records atomically.
+      for (const [id, updated] of updatedById) {
+        const original = allById.get(id);
+        if (!original) continue;
+        if (updated.sum_point_reading !== original.sum_point_reading ||
+            updated.next_reading_time !== original.next_reading_time ||
+            updated.correct_count !== original.correct_count ||
+            updated.wrong_count !== original.wrong_count) {
+          wordStore.put(updated);
+        }
+      }
+      updatedSync.forEach(r => syncStore.put(r));
+      for (const groupId of changedGroupIds) {
+        const group = updatedGroups.get(groupId);
+        if (group) groupStore.put(group);
+      }
+
+      // Build a compact result report for the user.
+      for (const result of resultById.values()) {
+        const color = result.status === 1 ? "green" : "red";
+        const arrow = result.status === 1 ? "↑" : "↓";
+        const badge = result.neutral && result.status === 1
+          ? " · trung hòa, giữ điểm"
+          : result.catchUpAdded > 0 ? ` · bắt kịp +${result.catchUpAdded.toFixed(2)}` : "";
+        const stored = updatedById.get(result.id);
+        finishBox.innerHTML += `
+          <div style="color:${color};margin-bottom:9px;font-size:18px">
+            ${arrow} <b>${escapeHtml(result.word)}</b> (${escapeHtml(result.type)}): ${escapeHtml(result.mean)}
+            <span style="display:block;font-size:14px;color:var(--muted);margin-top:2px">
+              ${result.pointBefore.toFixed(2)} → ${Number(stored?.sum_point_reading || 0).toFixed(2)} · next: ${escapeHtml(stored?.next_reading_time || "")}${escapeHtml(badge)}
+            </span>
+          </div>`;
+      }
+      if (newSyncReviews.length) {
+        finishBox.innerHTML += `<div class="neutral-review-note">Đã tạo ${newSyncReviews.length} lượt kiểm tra trung hòa cho lần ôn đồng bộ tiếp theo.</div>`;
+      }
+      const startedBalance = balanceEvents.filter(x => x.type === "started");
+      const completedBalance = balanceEvents.filter(x => x.type !== "started");
+      if (startedBalance.length) {
+        finishBox.innerHTML += `<div class="balance-review-note">V5.2: đã kích hoạt ${startedBalance.length} lượt cân bằng nhóm. Các thành viên chỉ được kiểm tra khi đến hạn đồng bộ.</div>`;
+      }
+      if (completedBalance.length) {
+        const equalizedCount = completedBalance.filter(x => x.type === "completed_equalized").length;
+        finishBox.innerHTML += `<div class="balance-review-note">V5.2: hoàn tất ${completedBalance.length} lượt cân bằng; ${equalizedCount} lượt đã đồng bộ điểm thành công vì tất cả thành viên đều trả lời đúng.</div>`;
+      }
+      const pendingCount = updatedSync.filter(r => r.status === "pending").length;
+      if (pendingCount) {
+        finishBox.innerHTML += `<div style="font-size:13px;color:var(--muted);margin-top:8px">Còn ${pendingCount} phiên đồng bộ trung hòa đang chờ hoàn thành.</div>`;
+      }
+      const pendingBalanceCount = [...updatedGroups.values()].filter(g => g.antiOscillation?.balanceRound?.status === "pending").length;
+      if (pendingBalanceCount) {
+        finishBox.innerHTML += `<div style="font-size:13px;color:var(--muted);margin-top:5px">Còn ${pendingBalanceCount} nhóm đang có lượt cân bằng chờ kiểm tra.</div>`;
+      }
+    } catch (err) {
+      fail(err);
     }
+  }
 
-    const nextDate = newDate.toISOString().slice(0, 10);
-
-    store.put({
-      ...w,
-      sum_point_reading: point,
-      next_reading_time: nextDate,
-      correct_count: (Number(w.correct_count || 0)) + (w.status === 1 ? 1 : 0),
-      wrong_count:   (Number(w.wrong_count   || 0)) + (w.status === 0 ? 1 : 0)
-    });
-
-    const color  = w.status === 1 ? "green" : "red";
-    const arrow  = w.status === 1 ? "↑" : "↓";
-    const nxMark = w.Nx_points ? " ✦" : "";
-
-    finishBox.innerHTML += `
-      <div style="color:${color}; margin-bottom:8px; font-size:20px">
-        ${arrow} <b>${w.word}</b> (${w.type}): ${w.mean}${nxMark}
-        <span style="font-size:16px; opacity:0.7; margin-left:6px">
-          ${pointBefore.toFixed(2)} → ${point.toFixed(2)} · next: ${nextDate}
-        </span>
-      </div>
-    `;
-  });
+  wordReq.onsuccess = e => { allWords = e.target.result || []; prepareAndWrite(); };
+  groupReq.onsuccess = e => { allGroups = e.target.result || []; prepareAndWrite(); };
+  syncReq.onsuccess = e => { allSyncReviews = e.target.result || []; prepareAndWrite(); };
+  [wordReq, groupReq, syncReq].forEach(req => req.onerror = e => fail(e.target.error));
 
   tx.oncomplete = () => {
     showLearnBtns(false);
     setWordCountBadge(0);
-    setEl("word",   "");
+    setEl("word", "");
     setEl("answer", "");
+    if (debugVisible) debugShowAll();
   };
+  tx.onerror = e => { console.error(e.target.error); };
+}
+
+/* ============================================================
+   V5 — LEARNING GROUPS / DATA MANAGEMENT
+   This version stores groups only. It does not change score or review logic.
+============================================================ */
+let groupManagerWords = [];
+let groupManagerGroups = [];
+let editingGroupId = null;
+let selectedGroupMemberIds = new Set();
+
+function loadGroupManagerData(callback) {
+  const tx = db.transaction(["words", "learning_groups"], "readonly");
+  let allWords = [], allGroups = [];
+  tx.objectStore("words").getAll().onsuccess = e => { allWords = e.target.result || []; };
+  tx.objectStore("learning_groups").getAll().onsuccess = e => { allGroups = e.target.result || []; };
+  tx.oncomplete = () => callback(allWords, allGroups);
+  tx.onerror = e => { console.error(e.target.error); alert("Không đọc được dữ liệu nhóm!"); };
+}
+
+function openGroupManager() {
+  document.getElementById("groupsOverlay").classList.add("open");
+  clearGroupEditor();
+  refreshAutoSameFormGroups(() => renderGroupManager());
+}
+function closeGroupManager() {
+  document.getElementById("groupsOverlay").classList.remove("open");
+  clearGroupEditor();
+}
+function closeGroupManagerIfOutside(e) {
+  if (e.target === document.getElementById("groupsOverlay")) closeGroupManager();
+}
+
+function refreshAutoSameFormGroups(showMessage = false, callback = null) {
+  if (typeof showMessage === "function") { callback = showMessage; showMessage = false; }
+  const txRead = db.transaction(["words", "learning_groups"], "readonly");
+  let allWords = [], allGroups = [];
+  txRead.objectStore("words").getAll().onsuccess = e => { allWords = e.target.result || []; };
+  txRead.objectStore("learning_groups").getAll().onsuccess = e => { allGroups = e.target.result || []; };
+  txRead.oncomplete = () => {
+    const buckets = new Map();
+    for (const w of allWords) {
+      const normalized = normalizeWord(w.word);
+      if (!normalized || !w.id) continue;
+      if (!buckets.has(normalized)) buckets.set(normalized, []);
+      buckets.get(normalized).push(w);
+    }
+
+    const existingAuto = allGroups.filter(g => g.autoGenerated && g.relationType === "same_form");
+    const byWord = new Map(existingAuto.map(g => [g.normalizedWord || normalizeWord(g.name), g]));
+    const txWrite = db.transaction("learning_groups", "readwrite");
+    const store = txWrite.objectStore("learning_groups");
+    let created = 0, updated = 0, removed = 0;
+
+    for (const [normalized, members] of buckets.entries()) {
+      if (members.length < 2) continue;
+      const existing = byWord.get(normalized);
+      const firstWord = members[0].word;
+      const nextMemberIds = members.map(w => w.id);
+      const sameMembers = existing && nextMemberIds.length === (existing.memberSenseIds || []).length &&
+        nextMemberIds.every(id => (existing.memberSenseIds || []).includes(id));
+      const group = {
+        id: existing?.id || makeId("group_same"),
+        name: `${firstWord} — các nghĩa cùng cách viết`,
+        relationType: "same_form",
+        normalizedWord: normalized,
+        memberSenseIds: nextMemberIds,
+        autoGenerated: true,
+        settingsOverride: existing?.settingsOverride || {},
+        antiOscillation: sameMembers
+          ? normalizeAntiOscillationState(existing?.antiOscillation, nextMemberIds)
+          : normalizeAntiOscillationState(null, nextMemberIds),
+        createdAt: existing?.createdAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      store.put(group);
+      if (existing) { byWord.delete(normalized); updated++; }
+      else created++;
+    }
+    for (const stale of byWord.values()) { store.delete(stale.id); removed++; }
+
+    txWrite.oncomplete = () => {
+      if (showMessage) {
+        document.getElementById("import-result").innerText = `Đã quét nhóm cùng cách viết: tạo ${created}, cập nhật ${updated}, xóa nhóm không còn đủ thành viên ${removed}.`;
+      }
+      if (callback) callback({ created, updated, removed });
+    };
+    txWrite.onerror = e => { console.error(e.target.error); alert("Không thể cập nhật nhóm cùng cách viết!"); };
+  };
+  txRead.onerror = e => { console.error(e.target.error); alert("Không thể quét từ vựng!"); };
+}
+
+function renderGroupManager() {
+  if (!document.getElementById("groupsOverlay").classList.contains("open")) return;
+  loadGroupManagerData((allWords, allGroups) => {
+    groupManagerWords = allWords;
+    groupManagerGroups = allGroups.sort((a, b) => {
+      const priority = { same_form: 0, word_family: 1, synonym: 2, custom: 3 };
+      return (priority[a.relationType] ?? 9) - (priority[b.relationType] ?? 9) || String(a.name).localeCompare(String(b.name));
+    });
+    const senseCount = groupManagerGroups.reduce((sum, g) => sum + (g.memberSenseIds || []).length, 0);
+    document.getElementById("groupSummary").textContent = `${groupManagerWords.length} mục từ/nghĩa · ${groupManagerGroups.length} nhóm liên kết · ${senseCount} lượt thành viên trong nhóm`;
+    document.getElementById("groupCount").textContent = `${groupManagerGroups.length} nhóm`;
+    renderGroupList();
+  });
+}
+
+function renderGroupList() {
+  const host = document.getElementById("groupList");
+  if (!host) return;
+  if (!groupManagerGroups.length) {
+    host.innerHTML = `<div class="group-empty">Chưa có nhóm liên kết. Hãy quét từ cùng cách viết hoặc tạo nhóm thủ công.</div>`;
+    return;
+  }
+  host.innerHTML = groupManagerGroups.map(g => {
+    const memberMap = new Map(groupManagerWords.map(w => [w.id, w]));
+    const members = (g.memberSenseIds || []).map(id => memberMap.get(id)).filter(Boolean);
+    const memberText = members.map(w => `<div>• <b>${escapeHtml(w.word)}</b> (${escapeHtml(w.type)}): ${escapeHtml(w.mean)}</div>`).join("");
+    const label = RELATION_LABELS[g.relationType] || "Nhóm tùy chỉnh";
+    const source = g.autoGenerated ? "Tự nhận diện" : "Thủ công";
+    const anti = normalizeAntiOscillationState(g.antiOscillation, g.memberSenseIds || []);
+    const antiText = anti.balanceRound
+      ? `Đang có lượt cân bằng: còn ${anti.balanceRound.pendingIds.length}/${anti.balanceRound.memberIds.length} mục chờ · ngày ${anti.balanceRound.targetDate}`
+      : !cfg.antiOscillationEnabled
+        ? "Theo dõi thay phiên dẫn đầu đang tắt"
+        : anti.leaderSwitchCount >= cfg.leaderSwitchLimit
+          ? `Đã đạt ngưỡng ${anti.leaderSwitchCount}/${cfg.leaderSwitchLimit}; chờ lịch các thành viên đủ gần để mở lượt cân bằng`
+          : `Số lần đổi vị trí dẫn đầu: ${anti.leaderSwitchCount || 0}/${cfg.leaderSwitchLimit}`;
+    const actions = g.autoGenerated
+      ? `<span class="group-status">Nhóm tự động · được cập nhật khi từ thay đổi</span>`
+      : `<div class="group-card-actions"><button type="button" onclick="editLearningGroup('${escapeAttr(g.id)}')">Sửa</button><button type="button" onclick="deleteLearningGroup('${escapeAttr(g.id)}')">Xóa nhóm</button></div>`;
+    return `<article class="group-card">
+      <div class="group-card-head"><div class="group-card-title">${escapeHtml(g.name)}</div><span class="group-type-tag">${escapeHtml(label)}</span></div>
+      <div class="group-meta">${source} · ${members.length} thành viên</div>
+      <div class="group-members">${memberText || "Không còn thành viên hợp lệ"}</div>
+      <div class="group-anti-state">V5.2 · ${escapeHtml(antiText)}</div>
+      ${actions}
+    </article>`;
+  }).join("");
+}
+
+function clearGroupEditor() {
+  editingGroupId = null;
+  selectedGroupMemberIds = new Set();
+  const editor = document.getElementById("group-editor");
+  if (editor) { editor.style.display = "none"; editor.innerHTML = ""; }
+}
+
+function showGroupEditor(groupId = null) {
+  editingGroupId = groupId;
+  const group = groupId ? groupManagerGroups.find(g => g.id === groupId) : null;
+  if (group?.autoGenerated) return alert("Nhóm cùng cách viết được hệ thống tự nhận diện và cập nhật tự động.");
+  selectedGroupMemberIds = new Set(group?.memberSenseIds || []);
+  const editor = document.getElementById("group-editor");
+  editor.style.display = "block";
+  editor.innerHTML = `
+    <h5>${group ? "Sửa nhóm liên kết" : "Tạo nhóm liên kết"}</h5>
+    <div class="group-field">
+      <label for="groupNameInput">Tên nhóm</label>
+      <input id="groupNameInput" maxlength="100" value="${escapeAttr(group?.name || "")}" placeholder="Ví dụ: decide / decision / decisive">
+    </div>
+    <div class="group-field">
+      <label for="groupTypeInput">Loại liên kết</label>
+      <select id="groupTypeInput">
+        <option value="word_family" ${group?.relationType === "word_family" ? "selected" : ""}>Cùng họ từ / khác từ loại</option>
+        <option value="synonym" ${group?.relationType === "synonym" ? "selected" : ""}>Đồng nghĩa / gần nghĩa</option>
+        <option value="custom" ${group?.relationType === "custom" ? "selected" : ""}>Nhóm tùy chỉnh</option>
+      </select>
+      <div class="group-meta">Nhóm cùng cách viết được hệ thống tự nhận diện bằng nút quét riêng.</div>
+    </div>
+    <div class="group-field">
+      <label for="groupWordSearch">Chọn các mục từ/nghĩa (ít nhất 2)</label>
+      <input id="groupWordSearch" placeholder="Lọc theo từ, từ loại hoặc nghĩa..." oninput="renderGroupMemberPicker()">
+      <div id="groupWordPicker"></div>
+      <div id="groupSelectedCount" class="group-meta"></div>
+    </div>
+    <div class="group-editor-actions">
+      <button type="button" onclick="saveLearningGroup()">Lưu nhóm</button>
+      <button type="button" onclick="clearGroupEditor()">Hủy</button>
+    </div>`;
+  renderGroupMemberPicker();
+  editor.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderGroupMemberPicker() {
+  const host = document.getElementById("groupWordPicker");
+  if (!host) return;
+  const search = (document.getElementById("groupWordSearch")?.value || "").trim().toLocaleLowerCase();
+  const filtered = groupManagerWords.filter(w => `${w.word} ${w.type} ${w.mean}`.toLocaleLowerCase().includes(search));
+  if (!filtered.length) host.innerHTML = `<div class="group-empty">Không tìm thấy từ phù hợp.</div>`;
+  else host.innerHTML = filtered.map(w => `
+    <label class="group-word-option">
+      <input type="checkbox" ${selectedGroupMemberIds.has(w.id) ? "checked" : ""} onchange="toggleGroupMember('${escapeAttr(w.id)}', this.checked)">
+      <span><b>${escapeHtml(w.word)}</b> (${escapeHtml(w.type)})<br>${escapeHtml(w.mean)}</span>
+    </label>`).join("");
+  const count = document.getElementById("groupSelectedCount");
+  if (count) count.textContent = `Đã chọn ${selectedGroupMemberIds.size} mục từ/nghĩa.`;
+}
+
+function toggleGroupMember(id, checked) {
+  if (checked) selectedGroupMemberIds.add(id);
+  else selectedGroupMemberIds.delete(id);
+  const count = document.getElementById("groupSelectedCount");
+  if (count) count.textContent = `Đã chọn ${selectedGroupMemberIds.size} mục từ/nghĩa.`;
+}
+
+function saveLearningGroup() {
+  const name = document.getElementById("groupNameInput")?.value.trim();
+  const relationType = document.getElementById("groupTypeInput")?.value;
+  const validIds = new Set(groupManagerWords.map(w => w.id));
+  const memberSenseIds = [...selectedGroupMemberIds].filter(id => validIds.has(id));
+  if (!name) return alert("Hãy nhập tên nhóm.");
+  if (!RELATION_TYPES.includes(relationType) || relationType === "same_form") return alert("Loại liên kết không hợp lệ.");
+  if (memberSenseIds.length < 2) return alert("Một nhóm cần ít nhất 2 mục từ/nghĩa.");
+  const previous = editingGroupId ? groupManagerGroups.find(g => g.id === editingGroupId) : null;
+  const group = {
+    id: previous?.id || makeId("group"),
+    name,
+    relationType,
+    memberSenseIds,
+    autoGenerated: false,
+    normalizedWord: "",
+    settingsOverride: previous?.settingsOverride || {},
+    antiOscillation: previous && previous.relationType === relationType &&
+      memberSenseIds.length === (previous.memberSenseIds || []).length &&
+      memberSenseIds.every(id => (previous.memberSenseIds || []).includes(id))
+        ? normalizeAntiOscillationState(previous.antiOscillation, memberSenseIds)
+        : normalizeAntiOscillationState(null, memberSenseIds),
+    createdAt: previous?.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  const tx = db.transaction("learning_groups", "readwrite");
+  tx.objectStore("learning_groups").put(group);
+  tx.oncomplete = () => {
+    clearGroupEditor();
+    renderGroupManager();
+    document.getElementById("import-result").innerText = previous ? "Đã cập nhật nhóm liên kết." : "Đã tạo nhóm liên kết.";
+  };
+  tx.onerror = e => { console.error(e.target.error); alert("Không thể lưu nhóm liên kết!"); };
+}
+
+function editLearningGroup(groupId) {
+  const group = groupManagerGroups.find(g => g.id === groupId);
+  if (!group) return alert("Không tìm thấy nhóm.");
+  showGroupEditor(groupId);
+}
+
+function deleteLearningGroup(groupId) {
+  const group = groupManagerGroups.find(g => g.id === groupId);
+  if (!group || group.autoGenerated) return;
+  if (!confirm(`Xóa nhóm “${group.name}”? Các từ vựng thành viên sẽ không bị xóa.`)) return;
+  const tx = db.transaction(["learning_groups", "sync_reviews"], "readwrite");
+  tx.objectStore("learning_groups").delete(groupId);
+  const syncStore = tx.objectStore("sync_reviews");
+  const req = syncStore.getAll();
+  req.onsuccess = e => (e.target.result || []).filter(r => r.groupId === groupId).forEach(r => syncStore.delete(r.id));
+  tx.oncomplete = () => renderGroupManager();
+  tx.onerror = e => { console.error(e.target.error); alert("Không thể xóa nhóm!"); };
+}
+
+function removeSenseFromGroups(senseId, callback) {
+  if (!senseId) { if (callback) callback(); return; }
+  const tx = db.transaction(["learning_groups", "sync_reviews"], "readwrite");
+  const groupStore = tx.objectStore("learning_groups");
+  groupStore.getAll().onsuccess = e => {
+    for (const g of e.target.result || []) {
+      if (!(g.memberSenseIds || []).includes(senseId)) continue;
+      g.memberSenseIds = g.memberSenseIds.filter(id => id !== senseId);
+      g.antiOscillation = normalizeAntiOscillationState(null, g.memberSenseIds);
+      if (g.memberSenseIds.length < 2) groupStore.delete(g.id);
+      else groupStore.put(g);
+    }
+  };
+  const syncStore = tx.objectStore("sync_reviews");
+  syncStore.getAll().onsuccess = e => {
+    for (const r of e.target.result || []) {
+      r.memberIds = (r.memberIds || []).filter(id => id !== senseId);
+      r.pendingIds = (r.pendingIds || []).filter(id => id !== senseId);
+      if (r.memberIds.length < 2 || !r.pendingIds.length) r.status = "completed";
+      syncStore.put(r);
+    }
+  };
+  tx.oncomplete = () => refreshAutoSameFormGroups(callback || null);
+  tx.onerror = e => { console.error(e.target.error); if (callback) callback(); };
 }
 
 /* ============================================================
@@ -852,9 +3110,10 @@ let debugVisible = false;
 
 function toggleDebug() {
   debugVisible = !debugVisible;
-  document.getElementById("btnToggleDebug").textContent = debugVisible ? "Hide DS" : "Show DS";
+  const btn = document.getElementById("btnToggleDebug");
+  if (btn) btn.textContent = debugVisible ? "Hide DS" : "Show DS";
   if (debugVisible) debugShowAll();
-  else              setEl("debug-output", "");
+  else setEl("debug-output", "");
 }
 
 /* ============================================================
@@ -904,7 +3163,7 @@ function renderTableResults() {
     <div id="table-wrap">
       <table id="debug-table">
         <tr>
-          <th>Word</th><th>Type</th><th>Mean</th><th>Example</th>
+          <th>Word</th><th>Phonetic</th><th>Type</th><th>Mean</th><th>Example</th>
           <th>Point</th><th>Next</th><th>✅</th><th>❌</th><th>Ngày tạo</th><th>Action</th>
         </tr>
   `;
@@ -914,15 +3173,16 @@ function renderTableResults() {
     const ex  = w.example || "";
     html += `
       <tr id="row-idx-${idx}" class="data-row">
-        <td>${w.word}</td>
-        <td>${w.type}</td>
-        <td class="col-mean">${w.mean}</td>
-        <td class="col-example">${ex}</td>
+        <td>${escapeHtml(w.word)}</td>
+        <td class="col-phonetic">${escapeHtml(w.phonetic || '')}</td>
+        <td>${escapeHtml(w.type)}</td>
+        <td class="col-mean">${escapeHtml(w.mean)}</td>
+        <td class="col-example">${escapeHtml(ex)}</td>
         <td>${Number(w.sum_point_reading).toFixed(2)}</td>
-        <td>${w.next_reading_time || ''}</td>
+        <td>${escapeHtml(w.next_reading_time || '')}</td>
         <td style="color:green;text-align:center;font-weight:bold">${w.correct_count || 0}</td>
         <td style="color:red;text-align:center;font-weight:bold">${w.wrong_count || 0}</td>
-        <td>${w.created_date || ''}</td>
+        <td>${escapeHtml(w.created_date || '')}</td>
         <td>
           <button onclick="editWord(${idx})">Sửa</button>
           <button onclick="deleteWord(${idx})">Xóa</button>
@@ -966,6 +3226,7 @@ function showCreateForm() {
     <div id="edit-box">
       <b style="font-size:22px">Tạo mới từ</b>
       <label>Word:    <input id="e_word"    autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></label>
+      <label>Phonetic: <input id="e_phonetic" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="/.../"></label>
       <label>Type:    <input id="e_type"    autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></label>
       <label>Mean:    <input id="e_mean"    autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></label>
       <label>Example: <input id="e_example" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></label>
@@ -979,6 +3240,7 @@ function showCreateForm() {
 
 function saveNewWord() {
   const word    = document.getElementById("e_word").value.trim().toLowerCase();
+  const phonetic = document.getElementById("e_phonetic").value.trim();
   const type    = document.getElementById("e_type").value.trim().toLowerCase();
   const mean    = document.getElementById("e_mean").value.trim().toLowerCase();
   const example = document.getElementById("e_example").value.trim();
@@ -989,7 +3251,8 @@ function saveNewWord() {
 
   const tx = db.transaction("words", "readwrite");
   tx.objectStore("words").add({
-    key, word, type, mean, example,
+    id: makeId("sense"),
+    key, word, phonetic, type, mean, example,
     sum_point_reading: 0,
     next_reading_time: todayDate,
     created_date:      todayDate,
@@ -997,7 +3260,21 @@ function saveNewWord() {
     wrong_count:       0
   });
 
-  tx.oncomplete = () => { alert("Đã tạo từ!"); takeVocabulary(); debugShowAll(); };
+  tx.oncomplete = () => {
+    refreshAutoSameFormGroups(() => {
+      alert("Đã tạo từ!");
+      takeVocabulary();
+      debugShowAll();
+    });
+  };
+  tx.onerror = e => {
+    if (e.target?.error?.name === "ConstraintError") {
+      alert("Từ này đã tồn tại (trùng Word + Type + Mean)!");
+    } else {
+      console.error(e.target?.error);
+      alert("Không thể tạo từ!");
+    }
+  };
 }
 
 /* ============================================================
@@ -1014,18 +3291,17 @@ function editWord(idx) {
     const row = document.getElementById(`row-idx-${idx}`);
     if (!row) return;
 
-    const exVal = (w.example || "").replace(/"/g, '&quot;');
-
     row.innerHTML = `
-      <td><input id="ew_word_${idx}"    value="${w.word}"  autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" style="width:100%;font-size:18px;padding:6px"></td>
-      <td><input id="ew_type_${idx}"    value="${w.type}"  autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" style="width:60px;font-size:18px;padding:6px"></td>
-      <td><input id="ew_mean_${idx}"    value="${w.mean}"  autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" style="width:100%;font-size:18px;padding:6px"></td>
-      <td class="col-example"><input id="ew_example_${idx}" value="${exVal}" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" style="width:100%;font-size:18px;padding:6px"></td>
+      <td><input id="ew_word_${idx}"    value="${escapeAttr(w.word)}"  autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" style="width:100%;font-size:18px;padding:6px"></td>
+      <td><input id="ew_phonetic_${idx}" value="${escapeAttr(w.phonetic || '')}" placeholder="/.../" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" style="width:100%;font-size:18px;padding:6px"></td>
+      <td><input id="ew_type_${idx}"    value="${escapeAttr(w.type)}"  autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" style="width:60px;font-size:18px;padding:6px"></td>
+      <td><input id="ew_mean_${idx}"    value="${escapeAttr(w.mean)}"  autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" style="width:100%;font-size:18px;padding:6px"></td>
+      <td class="col-example"><input id="ew_example_${idx}" value="${escapeAttr(w.example || '')}" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" style="width:100%;font-size:18px;padding:6px"></td>
       <td><input id="ew_read_${idx}"    value="${Number(w.sum_point_reading).toFixed(2)}" autocomplete="off" style="width:70px;font-size:18px;padding:6px"></td>
-      <td><input id="ew_next_${idx}"    value="${w.next_reading_time}" autocomplete="off" style="width:110px;font-size:18px;padding:6px"></td>
+      <td><input id="ew_next_${idx}"    value="${escapeAttr(w.next_reading_time || '')}" autocomplete="off" style="width:110px;font-size:18px;padding:6px"></td>
       <td style="color:green;text-align:center;font-weight:bold">${w.correct_count || 0}</td>
       <td style="color:red;text-align:center;font-weight:bold">${w.wrong_count || 0}</td>
-      <td>${w.created_date || ''}</td>
+      <td>${escapeHtml(w.created_date || '')}</td>
       <td>
         <button onclick="saveEdit(${idx})">Lưu</button>
         <button onclick="debugShowAll()">Hủy</button>
@@ -1040,21 +3316,24 @@ function saveEdit(idx) {
 
   const g       = id => document.getElementById(id);
   const word    = g(`ew_word_${idx}`).value.trim();
+  const phonetic = g(`ew_phonetic_${idx}`).value.trim();
   const type    = g(`ew_type_${idx}`).value.trim();
   const mean    = g(`ew_mean_${idx}`).value.trim();
   const example = g(`ew_example_${idx}`).value.trim();
   const read    = Number(g(`ew_read_${idx}`).value.trim());
   const next    = g(`ew_next_${idx}`).value.trim();
 
-  if (!word || !type || !mean)            return alert("Thiếu dữ liệu!");
+  if (!word || !type || !mean)              return alert("Thiếu dữ liệu!");
+  if (!Number.isFinite(read) || read < 0)  return alert("Point không hợp lệ!");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(next)) return alert("Ngày phải theo định dạng YYYY-MM-DD");
 
   getStore("readonly").get(oldKey).onsuccess = e => {
     const existing = e.target.result || {};
     const newKey   = `${word}|${type}|${mean}`;
     const item     = {
+      id:                existing.id || makeId("sense"),
       key:               newKey,
-      word, type, mean, example,
+      word, phonetic, type, mean, example,
       sum_point_reading: read,
       next_reading_time: next,
       created_date:      existing.created_date  || today(),
@@ -1062,11 +3341,42 @@ function saveEdit(idx) {
       wrong_count:       existing.wrong_count   || 0
     };
 
-    const tx    = db.transaction("words", "readwrite");
-    const store = tx.objectStore("words");
-    if (newKey !== oldKey) store.delete(oldKey);
-    store.put(item);
-    tx.oncomplete = () => { alert("Đã lưu!"); takeVocabulary(); debugShowAll(); };
+    const proceedWithSave = () => {
+      const tx = db.transaction("words", "readwrite");
+      const store = tx.objectStore("words");
+      if (newKey !== oldKey) store.delete(oldKey);
+    try {
+      store.put(item);
+    } catch (err) {
+      console.error(err);
+      alert("Không thể lưu từ!");
+      return;
+    }
+      tx.oncomplete = () => {
+        refreshAutoSameFormGroups(() => {
+          alert("Đã lưu!");
+          takeVocabulary();
+          debugShowAll();
+        });
+      };
+      tx.onerror = e => {
+        if (e.target?.error?.name === "ConstraintError") {
+          alert("Không thể lưu: Word + Type + Mean bị trùng!");
+        } else {
+          console.error(e.target?.error);
+          alert("Không thể lưu từ!");
+        }
+      };
+    };
+
+    if (newKey !== oldKey) {
+      getStore("readonly").get(newKey).onsuccess = checkEvent => {
+        if (checkEvent.target.result) return alert("Không thể lưu: Word + Type + Mean này đã tồn tại!");
+        proceedWithSave();
+      };
+    } else {
+      proceedWithSave();
+    }
   };
 }
 
@@ -1078,27 +3388,50 @@ function deleteWord(idx) {
   if (!key) return alert("Không tìm thấy từ!");
   if (!confirm("Xóa từ này?")) return;
 
-  const tx = db.transaction("words", "readwrite");
-  tx.objectStore("words").delete(key);
-  tx.oncomplete = () => { alert("Đã xóa!"); takeVocabulary(); debugShowAll(); };
-  tx.onerror    = () => alert("Không thể xóa!");
+  let deletedSenseId = null;
+  getStore("readonly").get(key).onsuccess = ev => {
+    deletedSenseId = ev.target.result?.id || null;
+    const tx = db.transaction("words", "readwrite");
+    tx.objectStore("words").delete(key);
+    tx.oncomplete = () => {
+      removeSenseFromGroups(deletedSenseId, () => {
+        alert("Đã xóa!");
+        takeVocabulary();
+        debugShowAll();
+        if (document.getElementById("groupsOverlay").classList.contains("open")) renderGroupManager();
+      });
+    };
+    tx.onerror = e => {
+      console.error(e.target?.error);
+      alert("Không thể xóa!");
+    };
+  };
 }
 
 function clearAllWords(callback) {
-  const tx = db.transaction("words", "readwrite");
+  // Test database only: clear vocabularies and their linked metadata together.
+  const tx = db.transaction(["words", "learning_groups", "sync_reviews"], "readwrite");
   tx.objectStore("words").clear();
+  tx.objectStore("learning_groups").clear();
+  tx.objectStore("sync_reviews").clear();
   tx.oncomplete = () => { if (callback) callback(); };
+  tx.onerror = e => { console.error(e.target.error); alert("Không thể xóa dữ liệu!"); };
 }
 
 function deleteAllWords() {
-  if (!confirm("Xóa toàn bộ dữ liệu? Không thể hoàn tác!")) return;
+  if (!confirm(`Xóa toàn bộ từ vựng, nhóm liên kết và phiên đồng bộ trong database ${DB_NAME}? Hãy xuất JSON dự phòng trước khi tiếp tục.`)) return;
   clearAllWords(() => {
-    alert("Đã xóa toàn bộ!");
+    resetDailyProgressForReplacement();
+    alert("Đã xóa toàn bộ dữ liệu!");
     takeVocabulary();
     if (debugVisible) debugShowAll();
+    if (document.getElementById("groupsOverlay").classList.contains("open")) renderGroupManager();
   });
 }
-</script>
 
-</body>
+loadTheme();
+setInterval(checkDailyRollover, 60 * 1000);
+
+
+</script>
 </html>
