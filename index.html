@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
-<title>Vocabulary</title>
+<title>Vocabulary — giao diện tối ưu</title>
 <style>
     /* ============================================================
        THEME — mặc định DARK, chỉ đen / trắng / xám
@@ -1406,6 +1406,7 @@
         <button type="button" onclick="chooseJSONFile()">📁 Chọn file JSON</button>
         <div id="selected-file" class="selected-file">Chưa chọn file</div>
       </div>
+      <div class="menu-note" style="margin-top:-5px">Hỗ trợ JSON V0 (mảng từ vựng xuất từ bản cũ), JSON dạng bảng words và gói JSON V5. Khi nhập V0, điểm, lịch ôn, ngày tạo và số lần đúng/sai được giữ; nhóm cùng cách viết sẽ được quét tạo lại. Nhóm thủ công và phiên đồng bộ cũ không có trong V0 nên không thể khôi phục.</div>
       <div class="menu-actions">
         <button type="button" onclick="importJSON(); closeMenu()">Nhập dữ liệu</button>
         <button type="button" onclick="exportJSON(); closeMenu()">Xuất JSON</button>
@@ -2166,7 +2167,7 @@ function saveWords(data) {
   }
   const settingsNote = parsed.settings ? " Cài đặt trong gói JSON cũng sẽ được khôi phục." : " Cài đặt hiện tại sẽ được giữ nguyên.";
   const message = parsed.legacy
-    ? `Thay thế toàn bộ dữ liệu trong ${DB_NAME} bằng ${parsed.words.length} mục từ/nghĩa? Các nhóm liên kết và phiên đồng bộ hiện tại sẽ bị xóa vì JSON cũ không chứa chúng. Hãy xuất JSON dự phòng trước khi tiếp tục.${settingsNote}`
+    ? `Đã nhận dạng JSON V0/định dạng cũ với ${parsed.words.length} mục từ/nghĩa. Thay thế toàn bộ dữ liệu trong ${DB_NAME}? Điểm, lịch ôn, ngày tạo và số lần đúng/sai sẽ được giữ; ID/key sẽ được chuẩn hóa và nhóm cùng cách viết sẽ được quét tạo lại. Nhóm thủ công, phiên trung hòa và lượt cân bằng không có trong JSON V0 nên không thể khôi phục. Hãy xuất JSON V5 dự phòng trước khi tiếp tục.${settingsNote}`
     : `Thay thế toàn bộ dữ liệu trong ${DB_NAME} bằng ${parsed.words.length} mục từ/nghĩa và ${parsed.groups.length} nhóm liên kết? Hãy xuất JSON dự phòng trước khi tiếp tục.${settingsNote}`;
   if (!confirm(message)) return;
 
