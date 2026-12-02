@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
-<title>Vocabulary — giao diện tối ưu</title>
+<title>Vocabulary</title>
 <style>
     /* ============================================================
        THEME — mặc định DARK, chỉ đen / trắng / xám
@@ -1372,8 +1372,249 @@
       #study-controls { flex-basis: 100px; height: 100px; min-height: 100px; }
     }
 
+    /* V5.5 — V0-style right-anchored Answer button, with a protected text column. */
+    #word-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(8px, 2vw, 16px);
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+    #word-row .word-main {
+      flex: 1 1 0%;
+      width: 0;
+      min-width: 0;
+      max-width: none;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    #word-row #sentence {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      max-height: none;
+      margin: 0;
+      text-align: center;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      overflow: visible;
+      line-height: 1.12;
+    }
+    #word-row .phonetic {
+      width: 100%;
+      max-width: 100%;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    #word-row .word-main > #sentence,
+    #word-row .word-main > .phonetic {
+      flex: 0 0 auto;
+    }
+    #word-row > button {
+      position: static;
+      inset: auto;
+      flex: 0 0 clamp(82px, 10vw, 106px);
+      width: clamp(82px, 10vw, 106px);
+      min-width: 82px;
+      max-width: 106px;
+      align-self: center;
+      margin: 0;
+      white-space: nowrap;
+      z-index: 1;
+    }
+    @media (max-width: 600px) {
+      #word-row { gap: 8px; }
+      #word-row .word-main { max-width: none; }
+      #word-row > button { flex-basis: 82px; width: 82px; min-width: 82px; }
+      #word-row #sentence { font-size: clamp(23px, 6.8vw, 39px); }
+    }
+
+
+
+    /* V5.6 — TÂM TỪ Ở GIỮA MÀN HÌNH, ANSWER NEO BÊN PHẢI */
+    #word-row {
+      --answer-width: clamp(82px, 10vw, 106px);
+      --answer-reserve: calc(var(--answer-width) + 10px);
+      position: relative;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100%;
+      min-width: 0;
+      padding: 0 var(--answer-reserve);
+      overflow: hidden;
+      gap: 0 !important;
+    }
+    #word-row .word-main {
+      flex: 1 1 auto !important;
+      width: 100% !important;
+      min-width: 0;
+      max-width: none !important;
+      max-height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      text-align: center;
+      scrollbar-width: thin;
+    }
+    #word-row #sentence {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      text-align: center;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.1;
+      font-size: clamp(21px, 6.2vw, 48px);
+    }
+    #word-row .phonetic {
+      width: 100%;
+      max-width: 100%;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    #word-row > button {
+      position: absolute !important;
+      right: 0;
+      top: 50%;
+      translate: 0 -50%;
+      flex: 0 0 var(--answer-width) !important;
+      width: var(--answer-width) !important;
+      min-width: var(--answer-width) !important;
+      max-width: var(--answer-width) !important;
+      min-height: 44px;
+      margin: 0 !important;
+      padding: 7px 5px;
+      font-size: clamp(14px, 2.1vw, 18px);
+      line-height: 1.15;
+      white-space: nowrap;
+      z-index: 3;
+    }
+    @media (max-width: 600px) {
+      #word-row {
+        --answer-width: 78px;
+        --answer-reserve: 88px;
+        padding-left: var(--answer-reserve);
+        padding-right: var(--answer-reserve);
+      }
+      #word-row #sentence { font-size: clamp(19px, 6vw, 34px); }
+      #word-row .phonetic { font-size: clamp(13px, 3.8vw, 18px); }
+      #word-row > button { min-height: 42px; font-size: 14px; }
+    }
+    @media (max-width: 350px) {
+      #word-row { --answer-width: 72px; --answer-reserve: 80px; }
+      #word-row #sentence { font-size: clamp(18px, 5.8vw, 26px); }
+      #word-row > button { min-height: 40px; font-size: 13px; }
+    }
+
+
+    @media (max-height: 650px) {
+      /* Give long words + phonetics enough room on short phone screens. */
+      #word { flex-basis: 166px !important; height: 166px !important; min-height: 166px !important; }
+      #suggest-slot { flex-basis: 46px !important; height: 46px !important; min-height: 46px !important; }
+      #word-row { min-height: 116px !important; }
+    }
+
+    /* ACCESS LOCK — covers the application until the access code is verified. */
+    body.access-locked { overflow: hidden !important; }
+    body.access-locked > :not(#accessGate):not(script) {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    #accessGate {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      overflow-y: auto;
+      background: #0f0f0f;
+      color: #f5f5f5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body.access-locked #accessGate { display: flex; }
+    .access-card {
+      width: min(420px, 100%);
+      margin: auto;
+      padding: 28px 24px 22px;
+      border: 1px solid #555;
+      border-radius: 18px;
+      background: #171717;
+      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+      text-align: center;
+    }
+    .access-brand { font-size: 28px; font-weight: 800; letter-spacing: -.4px; }
+    .access-lock-icon { margin: 18px 0 8px; font-size: 34px; }
+    #accessTitle { font-size: 22px; line-height: 1.25; margin-bottom: 8px; }
+    #accessDescription { color: #bdbdbd; font-size: 14px; line-height: 1.5; margin-bottom: 22px; }
+    .access-label { display: block; margin: 14px 0 7px; text-align: left; font-size: 14px; font-weight: 700; }
+    #accessPassword, #accessPasswordConfirm {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1px solid #777;
+      border-radius: 9px;
+      outline: none;
+      background: #101010;
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+    }
+    #accessPassword:focus, #accessPasswordConfirm:focus { border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.16); }
+    .access-remember { display: flex; align-items: center; gap: 9px; margin: 15px 0; color: #c9c9c9; font-size: 13px; text-align: left; }
+    .access-remember input { width: 18px; height: 18px; accent-color: #eee; }
+    .access-submit { width: 100%; min-height: 48px; margin-top: 7px; border: 1px solid #eee; border-radius: 9px; background: #eee; color: #111; font-weight: 800; }
+    .access-submit:disabled { opacity: .55; cursor: wait; }
+    .access-message { min-height: 21px; margin-top: 11px; color: #ffaaaa; font-size: 13px; line-height: 1.4; }
+    .access-message.success { color: #c6eac6; }
+    .access-footnote { margin-top: 15px; color: #858585; font-size: 11px; line-height: 1.45; }
+    #accessConfirmWrap[hidden] { display: none !important; }
+    @media (max-width: 380px) { .access-card { padding: 23px 18px 18px; } }
+
 </style></head>
-<body class="dark">
+<body class="dark access-locked">
+  <div id="accessGate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+    <div class="access-card">
+      <div class="access-brand">Vocabulary</div>
+      <div class="access-lock-icon" aria-hidden="true">🔒</div>
+      <h1 id="accessTitle">Mở khóa ứng dụng</h1>
+      <p id="accessDescription">Nhập mã truy cập để tiếp tục.</p>
+      <form id="accessForm" onsubmit="handleAccessSubmit(event)" autocomplete="on">
+        <label class="access-label" for="accessPassword" id="accessPasswordLabel">Mã truy cập</label>
+        <input id="accessPassword" type="password" autocomplete="current-password" minlength="6" maxlength="128" required inputmode="text" placeholder="Nhập mã truy cập">
+        <div id="accessConfirmWrap" class="access-confirm-wrap" hidden>
+          <label class="access-label" for="accessPasswordConfirm">Xác nhận mã truy cập</label>
+          <input id="accessPasswordConfirm" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Nhập lại mã truy cập">
+        </div>
+        <label class="access-remember" id="accessRememberRow">
+          <input id="rememberDevice" type="checkbox" checked>
+          <span>Ghi nhớ thiết bị này trong 365 ngày</span>
+        </label>
+        <button id="accessSubmit" class="access-submit" type="submit">Mở khóa</button>
+        <div id="accessMessage" class="access-message" role="status" aria-live="polite"></div>
+      </form>
+      <div class="access-footnote">Mã truy cập chỉ giúp hạn chế truy cập thông thường trên thiết bị này; không thay thế xác thực phía máy chủ.</div>
+    </div>
+  </div>
+
   <button id="menuBtn" type="button" onclick="toggleMenu()" aria-label="Mở menu" title="Menu">☰</button>
   <button id="settingBtn" type="button" onclick="openSettings()" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
   <button id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Chuyển sang sáng" title="Chuyển sang sáng">☀️</button>
@@ -1414,6 +1655,7 @@
         <button type="button" onclick="openGroupManager(); closeMenu()">Nhóm liên kết</button>
         <button type="button" onclick="closeMenu(); openAchievement()">📊 Thành tích hôm nay</button>
         <button type="button" onclick="deleteAllWords(); closeMenu()">Xóa toàn bộ</button>
+        <button type="button" onclick="lockAppNow()">🔒 Khóa ứng dụng</button>
       </div>
       <div class="menu-note">V5.3 · bố cục học cố định; dữ liệu và thuật toán được giữ nguyên.</div>
     </div>
@@ -1513,6 +1755,14 @@
       <div class="setting-row"><label>Bonus base<br><small>điểm cộng cố định khi đúng / trừ khi sai &lt;10</small></label><input type="number" id="s_bonus_base" step="0.1" min="0"></div>
       <div class="setting-row"><label>Bonus divisor<br><small>chia điểm hiện tại để tính bonus</small></label><input type="number" id="s_bonus_div" step="0.1" min="0.1"></div>
       <div class="setting-row"><label>Nx threshold<br><small>ngưỡng điểm đổi công thức Nx</small></label><input type="number" id="s_nx_threshold" step="1" min="1"></div>
+      <div class="v4-settings-section">
+        <h5>🔐 Bảo mật truy cập</h5>
+        <div class="v4-settings-help">Mã truy cập được kiểm tra trên thiết bị này. Thiết bị đã ghi nhớ sẽ không cần nhập lại trong tối đa 365 ngày kể từ lần truy cập gần nhất.</div>
+        <div class="group-editor-actions">
+          <button type="button" onclick="changeAccessCode()">Đổi mã truy cập</button>
+          <button type="button" onclick="lockAppNow()">Khóa ứng dụng</button>
+        </div>
+      </div>
       <div class="settings-note">Cài đặt được lưu trong trình duyệt và cũng được đóng gói trong file JSON khi xuất dữ liệu.</div>
       <div class="group-editor-actions">
         <button id="settingsResetBtn" type="button" onclick="resetSettings()">↺ Mặc định</button>
@@ -1772,6 +2022,7 @@ function closeSettingsIfOutside(e) {
 ============================================================ */
 let db;
 const DB_VERSION = 2;
+function openVocabularyDatabase() {
 const dbReq = indexedDB.open(DB_NAME, DB_VERSION);
 
 dbReq.onupgradeneeded = e => {
@@ -1830,6 +2081,8 @@ dbReq.onsuccess = e => {
 
 dbReq.onerror = () => alert(`Không thể mở database ${DB_NAME}. Dữ liệu hiện có không bị xóa; hãy kiểm tra lỗi trình duyệt hoặc đóng tab cũ rồi thử lại.`);
 dbReq.onblocked = () => alert(`Database ${DB_NAME} đang được một tab phiên bản cũ giữ. Hãy đóng các tab Vocabulary cũ rồi tải lại V5 để hoàn tất nâng cấp an toàn.`);
+}
+
 
 /* ============================================================
    HELPERS
@@ -2511,6 +2764,33 @@ function renderWordPrompt(w, includePhonetic = false, preserveSuggestion = false
       <button type="button" onclick="revealAnswer()">Answer</button>
     </div>
   `);
+  requestAnimationFrame(fitWordPromptToRow);
+}
+
+// Keep the word visually centered while gently reducing its font only when
+// the word + phonetic would exceed the fixed prompt area. The row can scroll
+// if even the minimum readable size is insufficient.
+function fitWordPromptToRow() {
+  const main = document.querySelector("#word-row .word-main");
+  const sentence = document.querySelector("#word-row #sentence");
+  if (!main || !sentence) return;
+  sentence.style.fontSize = "";
+  let size = parseFloat(getComputedStyle(sentence).fontSize) || 30;
+  const minSize = window.matchMedia("(max-width: 600px)").matches ? 16 : 18;
+  const phonetic = main.querySelector(".phonetic");
+  const requiredHeight = () => {
+    const sentenceHeight = sentence.getBoundingClientRect().height;
+    const phoneticHeight = phonetic ? phonetic.getBoundingClientRect().height + (parseFloat(getComputedStyle(phonetic).marginTop) || 0) : 0;
+    return sentenceHeight + phoneticHeight;
+  };
+  let guard = 0;
+  while (requiredHeight() > main.clientHeight + 1 && size > minSize && guard < 40) {
+    const nextSize = Math.max(minSize, size - 1);
+    if (nextSize === size) break;
+    size = nextSize;
+    sentence.style.fontSize = `${size}px`;
+    guard++;
+  }
 }
 
 function renderAnswerPanel(contentHTML = "", actionsHTML = "") {
@@ -3775,9 +4055,283 @@ function deleteAllWords() {
   });
 }
 
-loadTheme();
-setInterval(checkDailyRollover, 60 * 1000);
+/* ============================================================
+   V5.6 — LOCAL ACCESS LOCK
+   - Passcode verifier stored in a separate IndexedDB database.
+   - Remembered-device grant stored in localStorage (365-day sliding expiry).
+   - No plaintext passcode is stored.
+   - This is a client-side deterrent, not server-grade authentication.
+============================================================ */
+const ACCESS_DB_NAME = "MyDB_AccessControl";
+const ACCESS_STORE_NAME = "auth";
+const ACCESS_RECORD_KEY = "primary";
+const ACCESS_DEVICE_KEY = STORAGE_NS + "access_device_grant_v1";
+const ACCESS_SESSION_KEY = STORAGE_NS + "access_session_grant_v1";
+const ACCESS_REMEMBER_MS = 365 * 24 * 60 * 60 * 1000;
+const ACCESS_PBKDF2_ITERATIONS = 310000;
+let accessDb = null;
+let accessMode = "unlock";
+let accessBusy = false;
+let accessInitialized = false;
+let appStartedAfterUnlock = false;
 
+function openAccessDatabase() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("Trình duyệt không hỗ trợ IndexedDB."));
+    const req = indexedDB.open(ACCESS_DB_NAME, 1);
+    req.onupgradeneeded = event => {
+      const d = event.target.result;
+      if (!d.objectStoreNames.contains(ACCESS_STORE_NAME)) {
+        d.createObjectStore(ACCESS_STORE_NAME, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = () => {
+      accessDb = req.result;
+      accessDb.onversionchange = () => accessDb.close();
+      resolve(accessDb);
+    };
+    req.onerror = () => reject(req.error || new Error("Không thể mở kho xác thực."));
+    req.onblocked = () => reject(new Error("Kho xác thực đang bị tab khác giữ. Hãy đóng các tab Vocabulary cũ rồi tải lại."));
+  });
+}
+
+function accessGetRecord() {
+  return new Promise((resolve, reject) => {
+    const tx = accessDb.transaction(ACCESS_STORE_NAME, "readonly");
+    const req = tx.objectStore(ACCESS_STORE_NAME).get(ACCESS_RECORD_KEY);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error || new Error("Không đọc được cấu hình mã truy cập."));
+  });
+}
+
+function accessSaveRecord(record) {
+  return new Promise((resolve, reject) => {
+    const tx = accessDb.transaction(ACCESS_STORE_NAME, "readwrite");
+    tx.objectStore(ACCESS_STORE_NAME).put(record);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error("Không lưu được mã truy cập."));
+    tx.onabort = () => reject(tx.error || new Error("Lưu mã truy cập đã bị hủy."));
+  });
+}
+
+function bytesToBase64(bytes) {
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary);
+}
+function base64ToBytes(value) {
+  const binary = atob(value);
+  const out = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+  return out;
+}
+async function derivePasscodeVerifier(passcode, saltBytes, iterations = ACCESS_PBKDF2_ITERATIONS) {
+  if (!crypto?.subtle || !window.TextEncoder) {
+    throw new Error("Trình duyệt không hỗ trợ Web Crypto. Hãy mở ứng dụng qua HTTPS bằng trình duyệt hiện đại.");
+  }
+  const material = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(passcode), "PBKDF2", false, ["deriveBits"]
+  );
+  const bits = await crypto.subtle.deriveBits({
+    name: "PBKDF2", salt: saltBytes, iterations, hash: "SHA-256"
+  }, material, 256);
+  return new Uint8Array(bits);
+}
+function timingSafeEqual(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+function showAccessMode(mode, message = "") {
+  accessMode = mode;
+  const setup = mode === "setup";
+  document.getElementById("accessTitle").textContent = setup ? "Thiết lập mã truy cập" : "Mở khóa ứng dụng";
+  document.getElementById("accessDescription").textContent = setup
+    ? "Đây là lần đầu truy cập trên thiết bị này. Hãy tự đặt mã truy cập để bảo vệ màn hình ứng dụng."
+    : "Nhập mã truy cập đã thiết lập trên thiết bị này để tiếp tục.";
+  document.getElementById("accessPasswordLabel").textContent = setup ? "Tạo mã truy cập (ít nhất 6 ký tự)" : "Mã truy cập";
+  document.getElementById("accessPassword").autocomplete = setup ? "new-password" : "current-password";
+  document.getElementById("accessPassword").placeholder = setup ? "Tạo mã truy cập" : "Nhập mã truy cập";
+  document.getElementById("accessConfirmWrap").hidden = !setup;
+  document.getElementById("accessPasswordConfirm").required = setup;
+  document.getElementById("accessSubmit").textContent = setup ? "Lưu mã và mở ứng dụng" : "Mở khóa";
+  document.getElementById("accessRememberRow").style.display = "flex";
+  const msg = document.getElementById("accessMessage");
+  msg.textContent = message;
+  msg.classList.remove("success");
+  document.getElementById("accessPassword").value = "";
+  document.getElementById("accessPasswordConfirm").value = "";
+  setTimeout(() => document.getElementById("accessPassword")?.focus(), 30);
+}
+
+function grantRememberedDevice() {
+  const now = Date.now();
+  const remember = !!document.getElementById("rememberDevice")?.checked;
+  if (remember) {
+    localStorage.setItem(ACCESS_DEVICE_KEY, JSON.stringify({
+      issuedAt: now,
+      expiresAt: now + ACCESS_REMEMBER_MS,
+      version: 1
+    }));
+    sessionStorage.removeItem(ACCESS_SESSION_KEY);
+  } else {
+    localStorage.removeItem(ACCESS_DEVICE_KEY);
+    sessionStorage.setItem(ACCESS_SESSION_KEY, "1");
+  }
+}
+
+function renewRememberedDevice() {
+  try {
+    const raw = localStorage.getItem(ACCESS_DEVICE_KEY);
+    if (!raw) return false;
+    const grant = JSON.parse(raw);
+    if (!grant || grant.version !== 1 || !Number.isFinite(grant.expiresAt) || grant.expiresAt <= Date.now()) {
+      localStorage.removeItem(ACCESS_DEVICE_KEY);
+      return false;
+    }
+    grant.issuedAt = Date.now();
+    grant.expiresAt = Date.now() + ACCESS_REMEMBER_MS;
+    localStorage.setItem(ACCESS_DEVICE_KEY, JSON.stringify(grant));
+    return true;
+  } catch {
+    localStorage.removeItem(ACCESS_DEVICE_KEY);
+    return false;
+  }
+}
+
+function enterApplication() {
+  if (appStartedAfterUnlock) return;
+  appStartedAfterUnlock = true;
+  document.body.classList.remove("access-locked");
+  const gate = document.getElementById("accessGate");
+  if (gate) gate.style.display = "none";
+  loadTheme();
+  openVocabularyDatabase();
+  setInterval(checkDailyRollover, 60 * 1000);
+}
+
+async function initializeAccessGate() {
+  if (accessInitialized) return;
+  accessInitialized = true;
+  document.body.classList.add("access-locked");
+  try {
+    await openAccessDatabase();
+    const record = await accessGetRecord();
+    if (!record) {
+      localStorage.removeItem(ACCESS_DEVICE_KEY);
+      sessionStorage.removeItem(ACCESS_SESSION_KEY);
+      showAccessMode("setup");
+      return;
+    }
+    if (sessionStorage.getItem(ACCESS_SESSION_KEY) === "1" || renewRememberedDevice()) {
+      enterApplication();
+      return;
+    }
+    showAccessMode("unlock");
+  } catch (err) {
+    console.error(err);
+    showAccessMode("unlock", err.message || "Không thể khởi tạo khóa truy cập.");
+    document.getElementById("accessSubmit").disabled = true;
+    document.getElementById("accessRememberRow").style.display = "none";
+  }
+}
+
+async function handleAccessSubmit(event) {
+  event.preventDefault();
+  if (accessBusy) return;
+  const pass = document.getElementById("accessPassword").value;
+  const confirmPass = document.getElementById("accessPasswordConfirm").value;
+  const msg = document.getElementById("accessMessage");
+  const submit = document.getElementById("accessSubmit");
+  if (pass.length < 6) {
+    msg.textContent = "Mã truy cập phải có ít nhất 6 ký tự.";
+    return;
+  }
+  if (accessMode === "setup" && pass !== confirmPass) {
+    msg.textContent = "Hai lần nhập mã chưa khớp.";
+    return;
+  }
+  accessBusy = true;
+  submit.disabled = true;
+  submit.textContent = "Đang xác thực…";
+  msg.textContent = "";
+  try {
+    if (accessMode === "setup") {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const verifier = await derivePasscodeVerifier(pass, salt);
+      await accessSaveRecord({
+        id: ACCESS_RECORD_KEY,
+        version: 1,
+        algorithm: "PBKDF2-SHA256",
+        iterations: ACCESS_PBKDF2_ITERATIONS,
+        salt: bytesToBase64(salt),
+        verifier: bytesToBase64(verifier),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      });
+      grantRememberedDevice();
+      enterApplication();
+    } else {
+      const record = await accessGetRecord();
+      if (!record || record.algorithm !== "PBKDF2-SHA256") throw new Error("Không tìm thấy cấu hình mã truy cập hợp lệ.");
+      const actual = await derivePasscodeVerifier(pass, base64ToBytes(record.salt), Number(record.iterations) || ACCESS_PBKDF2_ITERATIONS);
+      const expected = base64ToBytes(record.verifier);
+      if (!timingSafeEqual(actual, expected)) {
+        msg.textContent = "Mã truy cập không đúng. Vui lòng thử lại.";
+        document.getElementById("accessPassword").select();
+      } else {
+        grantRememberedDevice();
+        enterApplication();
+      }
+    }
+  } catch (err) {
+    console.error(err);
+    msg.textContent = err.message || "Không thể xác thực. Hãy thử lại.";
+  } finally {
+    accessBusy = false;
+    if (document.body.classList.contains("access-locked")) {
+      submit.disabled = false;
+      submit.textContent = accessMode === "setup" ? "Lưu mã và mở ứng dụng" : "Mở khóa";
+    }
+  }
+}
+
+async function changeAccessCode() {
+  if (!accessDb) return alert("Kho mã truy cập chưa sẵn sàng.");
+  const oldPass = prompt("Nhập mã truy cập hiện tại:");
+  if (oldPass === null) return;
+  try {
+    const record = await accessGetRecord();
+    const oldHash = await derivePasscodeVerifier(oldPass, base64ToBytes(record.salt), Number(record.iterations) || ACCESS_PBKDF2_ITERATIONS);
+    if (!timingSafeEqual(oldHash, base64ToBytes(record.verifier))) return alert("Mã hiện tại không đúng.");
+    const newPass = prompt("Nhập mã truy cập mới (ít nhất 6 ký tự):");
+    if (newPass === null) return;
+    if (newPass.length < 6) return alert("Mã mới phải có ít nhất 6 ký tự.");
+    const confirmPass = prompt("Nhập lại mã truy cập mới:");
+    if (confirmPass === null) return;
+    if (newPass !== confirmPass) return alert("Hai lần nhập mã mới chưa khớp.");
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const verifier = await derivePasscodeVerifier(newPass, salt);
+    await accessSaveRecord({ ...record, salt: bytesToBase64(salt), verifier: bytesToBase64(verifier), iterations: ACCESS_PBKDF2_ITERATIONS, updatedAt: new Date().toISOString() });
+    renewRememberedDevice();
+    alert("Đã đổi mã truy cập thành công.");
+  } catch (err) {
+    console.error(err);
+    alert(err.message || "Không thể đổi mã truy cập.");
+  }
+}
+
+function lockAppNow() {
+  if (!confirm("Khóa ứng dụng ngay? Lần truy cập tiếp theo sẽ cần nhập mã truy cập.")) return;
+  localStorage.removeItem(ACCESS_DEVICE_KEY);
+  sessionStorage.removeItem(ACCESS_SESSION_KEY);
+  location.reload();
+}
+
+loadTheme();
+initializeAccessGate();
 
 </script>
 </html>
