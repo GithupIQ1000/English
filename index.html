@@ -142,17 +142,6 @@
     /* ============================================================
        DAILY ACHIEVEMENT — moved out of the study screen
     ============================================================ */
-    #achievementOverlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 2850;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: var(--overlay);
-    }
-    #achievementOverlay.open { display: flex; }
     #achievement-card {
       width: min(520px, 100%);
       margin: 0;
@@ -177,14 +166,6 @@
       flex: 0 0 auto;
     }
     .achievement-date { color: var(--muted); font-size: 13px; white-space: nowrap; }
-    .achievement-close {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      padding: 2px;
-      border-radius: 50%;
-      font-size: 16px;
-    }
     .achievement-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1589,6 +1570,256 @@
     #accessConfirmWrap[hidden] { display: none !important; }
     @media (max-width: 380px) { .access-card { padding: 23px 18px 18px; } }
 
+    /* V5.7 — Bottom-align the original study controls without fixing them to the viewport.
+       The original button groups, their order, dimensions and internal layout remain intact. */
+    #learn-area {
+      min-height: max(570px, calc(100vh - 76px)) !important;
+      min-height: max(570px, calc(100svh - 76px)) !important;
+    }
+
+    /* Push the original Answer panel + Back/Next/Finish block together towards the bottom. */
+    #answer {
+      margin-top: auto !important;
+    }
+
+    /* Explicitly keep the controls in normal document flow (not fixed/sticky). */
+    #study-controls {
+      position: static !important;
+      inset: auto !important;
+      bottom: auto !important;
+      z-index: auto !important;
+    }
+
+    @media (max-width: 600px) {
+      #learn-area {
+        min-height: max(540px, calc(100vh - 76px)) !important;
+        min-height: max(540px, calc(100svh - 76px)) !important;
+      }
+    }
+
+    /* Compact-height phones already use the original compact tracks; match their footer height. */
+    @media (max-height: 650px) {
+      #learn-area {
+        min-height: max(420px, calc(100vh - 76px)) !important;
+        min-height: max(420px, calc(100svh - 76px)) !important;
+      }
+    }
+
+
+
+    /* ============================================================
+       V5.8 — PHONE ACHIEVEMENT + BALANCED TYPOGRAPHY
+       - The achievement summary is inline above today's word count on phones only.
+       - Desktop keeps the original clean study header.
+       - Typography is enlarged selectively; compact achievement metrics stay unchanged.
+    ============================================================ */
+    #achievement-card {
+      display: none;
+    }
+
+    /* Gentle global increase for controls and ordinary interface text. */
+    body { font-size: 21px; }
+    .vocab-title { font-size: 27px; }
+
+    /* Main vocabulary prompt remains the most prominent text. */
+    #word-row #sentence {
+      font-size: clamp(23px, 6.4vw, 52px);
+    }
+    #word-row .phonetic {
+      font-size: clamp(16px, 2.8vw, 22px);
+    }
+
+    /* The answer is intentionally smaller than the vocabulary prompt. */
+    #answer .answer-meaning {
+      font-size: clamp(20px, 2.9vw, 27px);
+      line-height: 1.28;
+    }
+    #answer .answer-type {
+      font-size: clamp(19px, 2.8vw, 23px);
+    }
+
+    #suggest-box.suggest-example,
+    .suggest-example {
+      font-size: 15px;
+    }
+    #suggest-btn.suggest-trigger { font-size: 16px; }
+
+    /* Readable data tools without enlarging the achievement panel. */
+    table { font-size: 17px; }
+    th, td { padding: 9px 11px; }
+    .search-row input { font-size: 19px; }
+    #edit-box label { font-size: 17px; }
+
+    @media (max-width: 600px) {
+      body { font-size: 19px; }
+      .vocab-title { font-size: clamp(20px, 6vw, 23px); }
+
+      #achievement-card.achievement-inline {
+        display: block;
+        width: 100%;
+        max-width: none;
+        margin: 0 auto 1px;
+        padding: 10px 12px;
+        border: 1px solid var(--input-border);
+        border-radius: 12px;
+        background: var(--panel);
+        box-shadow: none;
+      }
+      #achievement-card .achievement-head {
+        margin-bottom: 7px;
+      }
+      /* Keep statistics compact as requested. */
+      #achievement-card .achievement-title { font-size: 17px; }
+      #achievement-card .stat-label { font-size: 13px; }
+      #achievement-card .stat-value { font-size: 22px; }
+      #achievement-card .stat-box { padding: 2px 6px; }
+
+      #word-row #sentence {
+        font-size: clamp(21px, 6.6vw, 38px);
+      }
+      #word-row .phonetic {
+        font-size: clamp(14px, 3.9vw, 19px);
+      }
+      #answer .answer-meaning {
+        font-size: clamp(19px, 4.8vw, 23px);
+        line-height: 1.25;
+      }
+      #answer .answer-type {
+        font-size: clamp(18px, 4.5vw, 21px);
+      }
+      #suggest-box.suggest-example,
+      .suggest-example { font-size: 14px; }
+      #suggest-btn.suggest-trigger { font-size: 16px; }
+    }
+
+    @media (max-width: 350px) {
+      #word-row #sentence { font-size: clamp(20px, 6.2vw, 28px); }
+      #word-row .phonetic { font-size: 14px; }
+      #answer .answer-meaning { font-size: 19px; }
+    }
+
+    @media (max-width: 600px) and (max-height: 650px) {
+      #answer .answer-meaning { font-size: 18px; }
+      #answer .answer-type { font-size: 18px; }
+    }
+
+
+
+    /* ============================================================
+       V5.9 — REFINED TYPOGRAPHY + COMPACT PHONE ACHIEVEMENT
+       Visual-only overrides. No study, scoring, storage or scheduling logic changed.
+    ============================================================ */
+    body { font-size: 22px; }
+    .vocab-title { font-size: 28px; }
+
+    /* Main vocabulary remains the strongest visual element. */
+    #word-row #sentence {
+      font-size: clamp(25px, 6.8vw, 58px);
+      line-height: 1.08;
+    }
+    #word-row .phonetic {
+      font-size: clamp(17px, 2.9vw, 23px);
+      line-height: 1.25;
+    }
+    #word-row > button {
+      font-size: clamp(16px, 2.2vw, 20px);
+    }
+
+    /* Answer text is larger than before, but remains clearly subordinate to the word. */
+    #answer { font-size: clamp(19px, 2.7vw, 24px); }
+    #answer .answer-meaning {
+      font-size: clamp(22px, 3.8vw, 34px);
+      line-height: 1.24;
+    }
+    #answer .answer-type {
+      font-size: clamp(21px, 3.2vw, 26px);
+    }
+    #answer .answer-actions button {
+      font-size: clamp(17px, 2.3vw, 22px);
+    }
+
+    /* Slightly enlarge primary controls and supporting interface text. */
+    #study-controls button { font-size: clamp(17px, 2.3vw, 23px); }
+    #wordCountBadge { font-size: clamp(15px, 2vw, 18px); }
+    .study-group-hint { font-size: 13px; }
+    #suggest-btn.suggest-trigger { font-size: 17px; }
+    #suggest-box.suggest-example,
+    .suggest-example { font-size: 15px; }
+    table { font-size: 18px; }
+    th, td { padding: 10px 12px; }
+    .search-row input { font-size: 20px; }
+    #edit-box label { font-size: 18px; }
+
+    @media (max-width: 600px) {
+      body { font-size: 20px; }
+      .vocab-title { font-size: clamp(21px, 6.1vw, 24px); }
+
+      #word-row #sentence {
+        font-size: clamp(23px, 7.1vw, 42px);
+        line-height: 1.08;
+      }
+      #word-row .phonetic { font-size: clamp(15px, 4vw, 20px); }
+      #word-row > button { font-size: 15px; }
+
+      #answer { font-size: clamp(19px, 4.8vw, 23px); }
+      #answer .answer-meaning {
+        font-size: clamp(21px, 5.2vw, 28px);
+        line-height: 1.22;
+      }
+      #answer .answer-type { font-size: clamp(20px, 4.8vw, 23px); }
+      #answer .answer-actions button { font-size: 18px; }
+      #study-controls button { font-size: 18px; }
+      #wordCountBadge { font-size: 16px; }
+      #suggest-btn.suggest-trigger { font-size: 16px; }
+      #suggest-box.suggest-example,
+      .suggest-example { font-size: 14px; }
+      table { font-size: 17px; }
+      th, td { padding: 9px 10px; }
+      .search-row input { font-size: 19px; }
+
+      /* Compact achievement card; deliberately do not enlarge its metrics. */
+      #achievement-card.achievement-inline {
+        width: min(100%, 430px);
+        padding: 7px 9px;
+        margin-bottom: 1px;
+        border-radius: 10px;
+      }
+      #achievement-card .achievement-head { margin-bottom: 4px; }
+      #achievement-card .achievement-title {
+        font-size: 15px;
+        line-height: 1.2;
+      }
+      #achievement-card .achievement-date { font-size: 10px; }
+      #achievement-card .stat-label {
+        font-size: 11px;
+        line-height: 1.15;
+        margin-bottom: 2px;
+      }
+      #achievement-card .stat-value {
+        font-size: 17px;
+        line-height: 1.1;
+      }
+      #achievement-card .stat-box { padding: 1px 4px; }
+    }
+
+    @media (max-width: 350px) {
+      #word-row #sentence { font-size: clamp(21px, 6.4vw, 30px); }
+      #word-row .phonetic { font-size: 14px; }
+      #answer .answer-meaning { font-size: 21px; }
+      #answer .answer-type { font-size: 19px; }
+      #answer .answer-actions button { font-size: 16px; }
+      #study-controls button { font-size: 16px; }
+    }
+
+    /* Preserve readable type without crowding short-height phone layouts. */
+    @media (max-width: 600px) and (max-height: 650px) {
+      #word-row #sentence { font-size: clamp(20px, 6.2vw, 34px); }
+      #answer .answer-meaning { font-size: 19px; }
+      #answer .answer-type { font-size: 18px; }
+      #answer .answer-actions button,
+      #study-controls button { font-size: 16px; }
+    }
+
 </style></head>
 <body class="dark access-locked">
   <div id="accessGate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
@@ -1620,24 +1851,7 @@
   <button id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Chuyển sang sáng" title="Chuyển sang sáng">☀️</button>
 
 
-  <div id="achievementOverlay" onclick="closeAchievementIfOutside(event)">
-    <section id="achievement-card" aria-label="Thành tích hôm nay" role="dialog" aria-modal="true">
-      <div class="achievement-head">
-        <div class="achievement-title">📊 Thành tích hôm nay</div>
-        <div class="achievement-head-actions">
-          <div id="achievement-date" class="achievement-date"></div>
-          <button type="button" class="achievement-close" onclick="closeAchievement()" aria-label="Đóng thành tích">✕</button>
-        </div>
-      </div>
-      <div class="achievement-grid">
-        <div class="stat-box"><span class="stat-label">Đã kiểm tra</span><span id="stat-checked" class="stat-value">0</span></div>
-        <div class="stat-box"><span class="stat-label">Cần kiểm tra</span><span id="stat-due" class="stat-value">0</span></div>
-        <div class="stat-box"><span class="stat-label">So với hôm qua</span><span id="stat-delta" class="stat-value">—</span></div>
-      </div>
-    </section>
-  </div>
-
-  <div id="menuOverlay" onclick="closeMenuIfOutside(event)">
+<div id="menuOverlay" onclick="closeMenuIfOutside(event)">
     <div id="menuPanel" role="dialog" aria-modal="true" aria-label="Menu dữ liệu">
       <div class="menu-head">
         <h4>☰ Menu</h4>
@@ -1647,13 +1861,10 @@
         <button type="button" onclick="chooseJSONFile()">📁 Chọn file JSON</button>
         <div id="selected-file" class="selected-file">Chưa chọn file</div>
       </div>
-      <div class="menu-note" style="margin-top:-5px">Hỗ trợ JSON V0 (mảng từ vựng xuất từ bản cũ), JSON dạng bảng words và gói JSON V5. Khi nhập V0, điểm, lịch ôn, ngày tạo và số lần đúng/sai được giữ; nhóm cùng cách viết sẽ được quét tạo lại. Nhóm thủ công và phiên đồng bộ cũ không có trong V0 nên không thể khôi phục.</div>
       <div class="menu-actions">
         <button type="button" onclick="importJSON(); closeMenu()">Nhập dữ liệu</button>
         <button type="button" onclick="exportJSON(); closeMenu()">Xuất JSON</button>
-        <button id="btnToggleDebug" type="button" onclick="toggleDebug(); closeMenu()">Show DS</button>
         <button type="button" onclick="openGroupManager(); closeMenu()">Nhóm liên kết</button>
-        <button type="button" onclick="closeMenu(); openAchievement()">📊 Thành tích hôm nay</button>
         <button type="button" onclick="deleteAllWords(); closeMenu()">Xóa toàn bộ</button>
         <button type="button" onclick="lockAppNow()">🔒 Khóa ứng dụng</button>
       </div>
@@ -1778,6 +1989,19 @@
     <div id="import-result" aria-live="polite"></div>
 
     <div id="learn-area" aria-label="Khu vực kiểm tra từ vựng">
+      <section id="achievement-card" class="achievement-inline" aria-label="Thành tích hôm nay">
+        <div class="achievement-head">
+          <div class="achievement-title">📊 Thành tích hôm nay</div>
+          <div class="achievement-head-actions">
+            <div id="achievement-date" class="achievement-date"></div>
+          </div>
+        </div>
+        <div class="achievement-grid">
+          <div class="stat-box"><span class="stat-label">Đã kiểm tra</span><span id="stat-checked" class="stat-value">0</span></div>
+          <div class="stat-box"><span class="stat-label">Cần kiểm tra</span><span id="stat-due" class="stat-value">0</span></div>
+          <div class="stat-box"><span class="stat-label">So với hôm qua</span><span id="stat-delta" class="stat-value">—</span></div>
+        </div>
+      </section>
       <div id="wordCountBadge" class="word-count-badge">📚 0 từ hôm nay</div>
       <div id="studyMetaArea" class="study-meta-area" aria-live="polite">
         <div id="studyGroupMeta" class="study-group-meta"><span class="study-meta-placeholder">&nbsp;</span></div>
@@ -1825,12 +2049,6 @@ function toggleTheme(){ applyTheme(!isDark); localStorage.setItem(THEME_KEY,isDa
 function toggleMenu(){ document.getElementById("menuOverlay").classList.toggle("open"); }
 function closeMenu(){ document.getElementById("menuOverlay").classList.remove("open"); }
 function closeMenuIfOutside(e){ if(e.target===document.getElementById("menuOverlay")) closeMenu(); }
-function openAchievement(){
-  renderAchievement();
-  document.getElementById("achievementOverlay").classList.add("open");
-}
-function closeAchievement(){ document.getElementById("achievementOverlay").classList.remove("open"); }
-function closeAchievementIfOutside(e){ if(e.target===document.getElementById("achievementOverlay")) closeAchievement(); }
 function chooseJSONFile(){ document.getElementById("jsonFile").click(); }
 const jsonFileEl = document.getElementById("jsonFile");
 if (jsonFileEl) jsonFileEl.addEventListener("change", () => {
@@ -2076,6 +2294,7 @@ dbReq.onsuccess = e => {
     readDueSnapshot();
     renderAchievement();
     takeVocabulary();
+    debugShowAll();
   });
 };
 
@@ -2446,7 +2665,7 @@ function saveWords(data) {
         : `Đã nhập ${parsed.words.length} mục từ/nghĩa, ${parsed.groups.length} nhóm và ${parsed.syncReviews.length} phiên đồng bộ.`;
       document.getElementById("import-result").innerText = note;
       takeVocabulary();
-      if (debugVisible) debugShowAll();
+      debugShowAll();
       if (document.getElementById("groupsOverlay").classList.contains("open")) renderGroupManager();
     });
   };
@@ -2823,7 +3042,6 @@ function showSuggest() {
 
 function revealAnswer() {
   const w = words[count];
-  const box = document.getElementById("answer");
   if (revealStep === 0) {
     renderWordPrompt(w, true, true);
     revealStep = 1;
@@ -2834,8 +3052,21 @@ function revealAnswer() {
     revealStep = 2;
     return;
   }
-  showFullCard();
-  revealStep = 3;
+  if (revealStep === 2) {
+    showFullCard();
+    revealStep = 3;
+    return;
+  }
+
+  // Fourth press: hide the revealed information only. Keep the current word's
+  // status and colour, and do not alter Nx_points or any scoring/review data.
+  revealStep = 0;
+  renderWordPrompt(w, false, true);
+  if (w.status === -1) {
+    renderAnswerPanel(`<button onclick="markNx()">x N_point</button>`);
+  } else {
+    renderAnswerPanel("");
+  }
 }
 
 function showFullCard() {
@@ -3440,7 +3671,7 @@ function saveVocabulary() {
     setWordCountBadge(0);
     setEl("word", "");
     setEl("answer", "");
-    if (debugVisible) debugShowAll();
+    debugShowAll();
   };
   tx.onerror = e => { console.error(e.target.error); };
 }
@@ -3730,20 +3961,7 @@ function removeSenseFromGroups(senseId, callback) {
 }
 
 /* ============================================================
-   DEBUG — TOGGLE
-============================================================ */
-let debugVisible = false;
-
-function toggleDebug() {
-  debugVisible = !debugVisible;
-  const btn = document.getElementById("btnToggleDebug");
-  if (btn) btn.textContent = debugVisible ? "Hide DS" : "Show DS";
-  if (debugVisible) debugShowAll();
-  else setEl("debug-output", "");
-}
-
-/* ============================================================
-   DEBUG — TABLE (full width) + EXAMPLE column
+   DEBUG — TABLE (always visible, full width) + EXAMPLE column
 ============================================================ */
 const PAGE_SIZE  = 100;
 let _allWords    = [];
@@ -4050,7 +4268,7 @@ function deleteAllWords() {
     resetDailyProgressForReplacement();
     alert("Đã xóa toàn bộ dữ liệu!");
     takeVocabulary();
-    if (debugVisible) debugShowAll();
+    debugShowAll();
     if (document.getElementById("groupsOverlay").classList.contains("open")) renderGroupManager();
   });
 }
