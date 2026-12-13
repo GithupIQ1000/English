@@ -4084,7 +4084,7 @@ function showCreateForm() {
 
 function saveNewWord() {
   const word    = document.getElementById("e_word").value.trim().toLowerCase();
-  const phonetic = document.getElementById("e_phonetic").value.trim();
+  const phonetic = document.getElementById("e_phonetic").value.trim().toLowerCase();
   const type    = document.getElementById("e_type").value.trim().toLowerCase();
   const mean    = document.getElementById("e_mean").value.trim().toLowerCase();
   const example = document.getElementById("e_example").value.trim();
